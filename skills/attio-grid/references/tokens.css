@@ -1,0 +1,139 @@
+/**
+ * Attio Fluid Object Engine & CRM Grid Tokens (tokens.css)
+ * Dual-Theme System: Warm Canvas (Light) & Onyx Slate (Dark)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;550;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root,
+[data-theme="warm-canvas"],
+[data-theme="light"] {
+  /* Typography */
+  --ag-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ag-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Surfaces & Canvas */
+  --ag-canvas: #FBFBFA;
+  --ag-surface-card: #FFFFFF;
+  --ag-surface-panel: #F7F7F6;
+  --ag-surface-well: #F2F2F0;
+  --ag-surface-hover: #F0F0EE;
+  --ag-surface-active: #E8E8E5;
+  --ag-surface-overlay: rgba(25, 24, 23, 0.45);
+
+  /* Hairline Borders */
+  --ag-border-subtle: rgba(26, 25, 24, 0.06);
+  --ag-border-medium: rgba(26, 25, 24, 0.11);
+  --ag-border-strong: rgba(26, 25, 24, 0.18);
+  --ag-border-grid: #EAEAE7;
+
+  /* Ink & Typography Hierarchy */
+  --ag-ink: #1C1B1A;
+  --ag-ink-2: #52504D;
+  --ag-ink-muted: #787672;
+  --ag-ink-faint: #A8A6A1;
+  --ag-ink-inverse: #FFFFFF;
+
+  /* Rim & Light Highlights */
+  --ag-rim-highlight: rgba(255, 255, 255, 0.95);
+  --ag-shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+  --ag-shadow-drawer: -8px 0 32px rgba(0, 0, 0, 0.08), -2px 0 8px rgba(0, 0, 0, 0.04);
+  --ag-shadow-dropdown: 0 10px 30px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  /* Primary Brand & Accents */
+  --ag-accent: #3168E0;
+  --ag-accent-hover: #2654BE;
+  --ag-accent-tint: rgba(49, 104, 224, 0.08);
+  --ag-accent-border: rgba(49, 104, 224, 0.25);
+
+  /* AI Agentic Surfaces */
+  --ag-ai-primary: #7C3AED;
+  --ag-ai-tint: rgba(124, 58, 237, 0.08);
+  --ag-ai-border: rgba(124, 58, 237, 0.22);
+  --ag-ai-gradient: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+
+  /* Semantic Status Colors */
+  --ag-status-lead: #6B7280;
+  --ag-status-lead-tint: rgba(107, 114, 128, 0.10);
+  --ag-status-disco: #3B82F6;
+  --ag-status-disco-tint: rgba(59, 130, 246, 0.10);
+  --ag-status-demo: #F59E0B;
+  --ag-status-demo-tint: rgba(245, 158, 11, 0.10);
+  --ag-status-proposal: #8B5CF6;
+  --ag-status-proposal-tint: rgba(139, 92, 246, 0.10);
+  --ag-status-won: #10B981;
+  --ag-status-won-tint: rgba(16, 185, 129, 0.10);
+  --ag-status-lost: #EF4444;
+  --ag-status-lost-tint: rgba(239, 68, 68, 0.10);
+
+  /* Geometry & Radii */
+  --ag-radius-xs: 4px;
+  --ag-radius-s: 6px;
+  --ag-radius-m: 8px;
+  --ag-radius-l: 12px;
+  --ag-radius-xl: 16px;
+  --ag-radius-pill: 9999px;
+
+  /* Grid & Table Dimensions */
+  --ag-sidebar-width: 256px;
+  --ag-drawer-width: 540px;
+  --ag-row-height: 38px;
+  --ag-header-height: 36px;
+}
+
+[data-theme="onyx-slate"],
+[data-theme="dark"] {
+  /* Surfaces & Canvas */
+  --ag-canvas: #0F0F11;
+  --ag-surface-card: #161619;
+  --ag-surface-panel: #1C1C20;
+  --ag-surface-well: #232328;
+  --ag-surface-hover: #29292F;
+  --ag-surface-active: #32323A;
+  --ag-surface-overlay: rgba(0, 0, 0, 0.65);
+
+  /* Hairline Borders */
+  --ag-border-subtle: rgba(255, 255, 255, 0.07);
+  --ag-border-medium: rgba(255, 255, 255, 0.12);
+  --ag-border-strong: rgba(255, 255, 255, 0.20);
+  --ag-border-grid: #202024;
+
+  /* Ink & Typography Hierarchy */
+  --ag-ink: #F5F5F7;
+  --ag-ink-2: #C4C4C9;
+  --ag-ink-muted: #94949C;
+  --ag-ink-faint: #606066;
+  --ag-ink-inverse: #0F0F11;
+
+  /* Rim & Light Highlights */
+  --ag-rim-highlight: rgba(255, 255, 255, 0.10);
+  --ag-shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.25);
+  --ag-shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.50), -2px 0 10px rgba(0, 0, 0, 0.30);
+  --ag-shadow-dropdown: 0 12px 36px rgba(0, 0, 0, 0.50), 0 2px 8px rgba(0, 0, 0, 0.30);
+
+  /* Primary Brand & Accents */
+  --ag-accent: #4B7DF3;
+  --ag-accent-hover: #608EF6;
+  --ag-accent-tint: rgba(75, 125, 243, 0.14);
+  --ag-accent-border: rgba(75, 125, 243, 0.35);
+
+  /* AI Agentic Surfaces */
+  --ag-ai-primary: #A78BFA;
+  --ag-ai-tint: rgba(167, 139, 250, 0.14);
+  --ag-ai-border: rgba(167, 139, 250, 0.30);
+  --ag-ai-gradient: linear-gradient(135deg, #A78BFA 0%, #60A5FA 100%);
+
+  /* Semantic Status Colors */
+  --ag-status-lead: #9CA3AF;
+  --ag-status-lead-tint: rgba(156, 163, 175, 0.14);
+  --ag-status-disco: #60A5FA;
+  --ag-status-disco-tint: rgba(96, 165, 250, 0.14);
+  --ag-status-demo: #FBBF24;
+  --ag-status-demo-tint: rgba(251, 191, 36, 0.14);
+  --ag-status-proposal: #C084FC;
+  --ag-status-proposal-tint: rgba(192, 132, 252, 0.14);
+  --ag-status-won: #34D399;
+  --ag-status-won-tint: rgba(52, 211, 153, 0.14);
+  --ag-status-lost: #F87171;
+  --ag-status-lost-tint: rgba(248, 113, 113, 0.14);
+}

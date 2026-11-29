@@ -9,7 +9,12 @@ const path = require('path');
 const os = require('os');
 
 const args = process.argv.slice(2);
-const skill = 'mullion';
+let skill = 'mullion';
+
+const sIndex = args.findIndex(a => a === '-s' || a === '--skill');
+if (sIndex !== -1 && args[sIndex + 1]) {
+  skill = args[sIndex + 1];
+}
 
 let isGlobal = args.includes('-g') || args.includes('--global');
 let targetDir = '.';

@@ -24,6 +24,7 @@ Use this matrix to determine which design skill fits your application:
 | Skill Label | Design System / Enhancer Name | Visual DNA & Archetype | Best Suited For | Key Signatures |
 | :--- | :--- | :--- | :--- | :--- |
 | **`mullion`** | **Mullion Ops Design System** | Neo-Industrial Hardware, Tactile Multi-layer Elevation, Extruded Bevels | Ops consoles, workflow automation, queue monitors, incident tools, ERP ledgers | Frost & Graphite dual themes, Lime/Mint/Amber/Periwinkle accents, 3D beveled buttons, chiclet keycaps, Halftone/Ridgelines/Skyline charts |
+| **`attio-grid`** | **Attio Fluid Object Engine** | Modern AI-Native CRM Data Grid, Fluid Object Databases, Slide-Over Drawers | Enterprise CRM, pipeline trackers, deal flow, customer intelligence, object databases | Warm Canvas & Onyx Slate dual themes, 540px slide-over drawers, multi-attribute filter pills, AI thinking states & auto-enrichment, Table ↔ Kanban switching |
 | **`animated-icons`** | **Enterprise Animated Icons Engine** | Micro-Interactive Icon States (Hover, Click, Loop, State) across Next.js, React, HTML | Enhances navigation rails, approval actions, step statuses, and telemetry | Primary: AnimateIcons (1,500+ Lucide & HugeIcons), Secondary: lucide-animated (Motion). Cross-stack Next.js, React, and Plain HTML/CSS |
 | *`linear-ops`* *(Planned)* | Linear High-Density | Monochromatic keyboard-first speed, sharp hairlines, subtle glass | Issue trackers, agile project engines, sprint dashboards | Ultra-fast inline shortcuts, micro-badges, monochromatic status dots |
 | *`tactical-grid`* *(Planned)* | Foundry Mission-Critical | High-contrast geospatial, tabular matrix, dark-first intelligence | Fleet management, supply chain logistics, threat monitoring | Monospace-dense grids, radar/matrix widgets, status alert amber/red stripes |
@@ -88,6 +89,9 @@ Once a skill is installed in your project's `.agents/skills/<skill-name>` (or gl
 
 ### Recipe 4: Supercharging UI with the `animated-icons` Sub-Skill
 > *"Use the `mullion` skill together with its companion `animated-icons` enhancer to design an interactive approval queue. Ensure the 76px rail navigation icons trigger subtle micro-actions on hover, the primary 'Approve' and 'Decline' actions perform animated SVG checkmarks/cancels on click, and the active step displays a rotating sync state from AnimateIcons."*
+
+### Recipe 5: Building an AI-Native CRM Data Grid with `attio-grid`
+> *"Use the `attio-grid` skill to design an enterprise deal pipeline workspace. Include the 256px sidebar with ⌘K search, an interactive object-relational table with header data type glyphs, multi-attribute filter pills, and a 540px slide-over inspection drawer that opens on row click. Embed the Ask Attio real-time thinking card and auto-enrichment badges, with instant Table ↔ Kanban switching."*
 
 ---
 

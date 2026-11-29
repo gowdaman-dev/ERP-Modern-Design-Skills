@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attio CRM Data Grid & Slide-Over Drawer · Testbed</title>
+  <link rel="stylesheet" href="../skills/attio-grid/references/tokens.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--ag-font-sans);
+      background-color: var(--ag-canvas);
+      color: var(--ag-ink);
+      -webkit-font-smoothing: antialiased;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ag-mono {
+      font-family: var(--ag-font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1. Left Sidebar Navigation (256px) */
+    .ag-sidebar {
+      width: var(--ag-sidebar-width);
+      background: var(--ag-surface-panel);
+      border-right: 1px solid var(--ag-border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .ag-sidebar-header {
+      padding: 16px 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ag-border-subtle);
+    }
+    .ag-workspace-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .ag-workspace-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--ag-ink);
+      color: var(--ag-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ag-search-bar {
+      margin: 12px 14px 6px;
+      padding: 7px 10px;
+      background: var(--ag-surface-card);
+      border: 1px solid var(--ag-border-medium);
+      border-radius: var(--ag-radius-m);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ag-ink-muted);
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: var(--ag-shadow-soft);
+      transition: border-color 120ms ease;
+    }
+    .ag-search-bar:hover {
+      border-color: var(--ag-border-strong);
+    }
+    .ag-kbd {
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-border-medium);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: var(--ag-font-mono);
+      font-size: 10px;
+      color: var(--ag-ink-muted);
+    }
+
+    .ag-nav-section {
+      padding: 12px 8px;
+    }
+    .ag-nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ag-ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px 6px;
+    }
+    .ag-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: var(--ag-radius-s);
+      font-size: 13px;
+      font-weight: 450;
+      color: var(--ag-ink-2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 120ms ease;
+    }
+    .ag-nav-item:hover {
+      background: var(--ag-surface-hover);
+      color: var(--ag-ink);
+    }
+    .ag-nav-item.active {
+      background: var(--ag-surface-well);
+      color: var(--ag-ink);
+      font-weight: 550;
+    }
+    .ag-nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ag-sidebar-footer {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-top: 1px solid var(--ag-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* 2. Main Stage & Toolbar */
+    .ag-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--ag-canvas);
+    }
+
+    .ag-top-bar {
+      height: 52px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ag-border-subtle);
+      background: var(--ag-canvas);
+      flex-shrink: 0;
+    }
+    .ag-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ag-ink-muted);
+    }
+    .ag-breadcrumbs strong {
+      color: var(--ag-ink);
+      font-weight: 600;
+    }
+
+    .ag-top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ag-theme-pill {
+      display: flex;
+      align-items: center;
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-border-medium);
+      padding: 2px;
+      border-radius: var(--ag-radius-pill);
+    }
+    .ag-theme-btn {
+      padding: 3px 10px;
+      border-radius: var(--ag-radius-pill);
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ag-ink-muted);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .ag-theme-btn.active {
+      background: var(--ag-surface-card);
+      color: var(--ag-ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      font-weight: 600;
+    }
+
+    /* Sub-header Toolbar */
+    .ag-toolbar {
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ag-border-subtle);
+      background: var(--ag-canvas);
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .ag-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* View Switcher */
+    .ag-view-switcher {
+      display: inline-flex;
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-border-medium);
+      padding: 2px;
+      border-radius: var(--ag-radius-m);
+    }
+    .ag-view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--ag-radius-s);
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ag-ink-2);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .ag-view-btn:hover { color: var(--ag-ink); }
+    .ag-view-btn.active {
+      background: var(--ag-surface-card);
+      color: var(--ag-ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      font-weight: 600;
+    }
+
+    /* Filter Builder Pills */
+    .ag-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--ag-radius-pill);
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-border-medium);
+      font-size: 12px;
+      color: var(--ag-ink-2);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .ag-filter-pill:hover {
+      background: var(--ag-surface-hover);
+      border-color: var(--ag-border-strong);
+    }
+    .ag-filter-pill.active {
+      background: var(--ag-accent-tint);
+      border-color: var(--ag-accent-border);
+      color: var(--ag-accent);
+      font-weight: 500;
+    }
+    .ag-filter-close {
+      cursor: pointer;
+      color: var(--ag-ink-faint);
+      font-size: 13px;
+      line-height: 1;
+    }
+    .ag-filter-close:hover { color: var(--ag-ink); }
+
+    /* Button Primary */
+    .ag-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--ag-radius-m);
+      background: var(--ag-ink);
+      color: var(--ag-canvas);
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      transition: opacity 120ms ease;
+    }
+    .ag-btn-primary:hover { opacity: 0.9; }
+
+    /* 3. Grid Workspace Container */
+    .ag-content-area {
+      flex: 1;
+      overflow: auto;
+      padding: 20px 24px;
+    }
+
+    /* Table Component */
+    .ag-table-card {
+      background: var(--ag-surface-card);
+      border: 1px solid var(--ag-border-subtle);
+      border-radius: var(--ag-radius-l);
+      box-shadow: var(--ag-shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ag-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    .ag-table th {
+      background: var(--ag-surface-panel);
+      padding: 8px 14px;
+      font-weight: 500;
+      color: var(--ag-ink-muted);
+      font-size: 11px;
+      border-bottom: 1px solid var(--ag-border-grid);
+      border-right: 1px solid var(--ag-border-grid);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .ag-table th:last-child { border-right: none; }
+    .ag-th-content {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ag-th-glyph {
+      font-family: var(--ag-font-mono);
+      font-size: 11px;
+      color: var(--ag-ink-faint);
+    }
+
+    .ag-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--ag-border-grid);
+      border-right: 1px solid var(--ag-border-grid);
+      color: var(--ag-ink);
+      height: var(--ag-row-height);
+      white-space: nowrap;
+      transition: background 80ms ease;
+    }
+    .ag-table td:last-child { border-right: none; }
+
+    .ag-table tr {
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .ag-table tbody tr:hover td {
+      background: var(--ag-surface-hover);
+    }
+
+    /* Cells */
+    .ag-cell-record {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 550;
+    }
+    .ag-company-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-border-medium);
+    }
+    .ag-user-cell {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ag-ink-2);
+    }
+    .ag-user-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Status Capsule */
+    .ag-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: var(--ag-radius-pill);
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .ag-status-pill[data-status="won"] {
+      background: var(--ag-status-won-tint);
+      color: var(--ag-status-won);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .ag-status-pill[data-status="proposal"] {
+      background: var(--ag-status-proposal-tint);
+      color: var(--ag-status-proposal);
+      border-color: rgba(139, 92, 246, 0.25);
+    }
+    .ag-status-pill[data-status="demo"] {
+      background: var(--ag-status-demo-tint);
+      color: var(--ag-status-demo);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+    .ag-status-pill[data-status="disco"] {
+      background: var(--ag-status-disco-tint);
+      color: var(--ag-status-disco);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    /* AI Confidence Chip */
+    .ag-ai-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: var(--ag-radius-s);
+      background: var(--ag-ai-tint);
+      color: var(--ag-ai-primary);
+      border: 1px solid var(--ag-ai-border);
+      font-family: var(--ag-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Aggregation Summary Footer */
+    .ag-table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--ag-surface-panel);
+      border-top: 1px solid var(--ag-border-grid);
+      font-size: 12px;
+      color: var(--ag-ink-muted);
+    }
+    .ag-agg-stats {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* 4. Kanban View */
+    .ag-kanban-board {
+      display: none;
+      gap: 16px;
+      align-items: flex-start;
+      overflow-x: auto;
+      height: 100%;
+    }
+    .ag-kanban-board.active {
+      display: flex;
+    }
+    .ag-table-view.hidden {
+      display: none;
+    }
+
+    .ag-kanban-col {
+      width: 280px;
+      background: var(--ag-surface-panel);
+      border: 1px solid var(--ag-border-subtle);
+      border-radius: var(--ag-radius-l);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .ag-kanban-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--ag-border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ag-kanban-card {
+      background: var(--ag-surface-card);
+      border: 1px solid var(--ag-border-medium);
+      border-radius: var(--ag-radius-m);
+      padding: 12px;
+      box-shadow: var(--ag-shadow-soft);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .ag-kanban-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-color: var(--ag-border-strong);
+    }
+    .ag-kanban-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ag-kanban-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ag-ink);
+    }
+    .ag-kanban-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px solid var(--ag-border-subtle);
+    }
+
+    /* 5. Slide-Over Record Drawer (540px) */
+    .ag-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--ag-surface-overlay);
+      backdrop-filter: blur(2px);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .ag-drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--ag-drawer-width);
+      max-width: 90vw;
+      background: var(--ag-surface-card);
+      border-left: 1px solid var(--ag-border-medium);
+      box-shadow: var(--ag-shadow-drawer);
+      z-index: 501;
+      transform: translateX(100%);
+      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .ag-drawer-header {
+      padding: 16px 20px 0;
+      border-bottom: 1px solid var(--ag-border-subtle);
+      background: var(--ag-surface-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ag-drawer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ag-btn-icon {
+      background: transparent;
+      border: 1px solid var(--ag-border-medium);
+      padding: 4px 8px;
+      border-radius: var(--ag-radius-s);
+      color: var(--ag-ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .ag-btn-icon:hover {
+      background: var(--ag-surface-hover);
+      color: var(--ag-ink);
+    }
+
+    .ag-drawer-record {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ag-drawer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-border-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .ag-drawer-titles h2 {
+      font-size: 18px;
+      font-weight: 650;
+      color: var(--ag-ink);
+    }
+    .ag-drawer-titles p {
+      font-size: 12px;
+      color: var(--ag-ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .ag-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--ag-border-subtle);
+      margin-top: 4px;
+    }
+    .ag-tab {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ag-ink-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+    .ag-tab:hover { color: var(--ag-ink); }
+    .ag-tab.active {
+      color: var(--ag-ink);
+      font-weight: 600;
+    }
+    .ag-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--ag-ink);
+    }
+
+    /* Drawer Scrollable Body */
+    .ag-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* AI Thinking Card */
+    .ag-ai-thinking-card {
+      background: var(--ag-surface-well);
+      border: 1px solid var(--ag-ai-border);
+      border-radius: var(--ag-radius-l);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ag-ai-thinking-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(124, 58, 237, 0.08) 50%, transparent 100%);
+      animation: ag-shimmer 2s infinite ease-in-out;
+    }
+    @keyframes ag-shimmer {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(200%); }
+    }
+    .ag-ai-thinking-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ag-ai-primary);
+    }
+    .ag-ai-sparkle-spin {
+      display: inline-block;
+      animation: ag-spin 6s linear infinite;
+    }
+    @keyframes ag-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .ag-ai-query-echo {
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ag-ink);
+      margin: 8px 0 6px;
+    }
+    .ag-ai-answer-p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ag-ink-2);
+    }
+
+    /* Attributes Grid */
+    .ag-attr-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px 14px;
+      font-size: 12px;
+      background: var(--ag-surface-panel);
+      padding: 14px;
+      border-radius: var(--ag-radius-m);
+      border: 1px solid var(--ag-border-subtle);
+    }
+    .ag-attr-label {
+      color: var(--ag-ink-muted);
+      font-weight: 500;
+    }
+    .ag-attr-val {
+      color: var(--ag-ink);
+      font-weight: 500;
+    }
+
+    /* Activity Feed */
+    .ag-activity-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ag-activity-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px;
+      background: var(--ag-surface-panel);
+      border-radius: var(--ag-radius-m);
+      border: 1px solid var(--ag-border-subtle);
+      font-size: 12px;
+    }
+    .ag-activity-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--ag-surface-card);
+      border: 1px solid var(--ag-border-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .ag-activity-content p {
+      color: var(--ag-ink);
+      font-weight: 500;
+    }
+    .ag-activity-content span {
+      color: var(--ag-ink-muted);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body data-theme="warm-canvas">
+
+  <!-- 1. Left Sidebar -->
+  <aside class="ag-sidebar">
+    <div class="ag-sidebar-header">
+      <div class="ag-workspace-badge">
+        <div class="ag-workspace-logo">A</div>
+        <span>Basepoint</span>
+      </div>
+      <span style="font-size: 11px; color: var(--ag-ink-muted);">PRO</span>
+    </div>
+
+    <div class="ag-search-bar" onclick="alert('Command Palette (⌘K) — Search records, agents, attributes...')">
+      <span>Search or ask...</span>
+      <kbd class="ag-kbd">⌘K</kbd>
+    </div>
+
+    <div class="ag-nav-section">
+      <div class="ag-nav-label">Favorites</div>
+      <a class="ag-nav-item active">
+        <div class="ag-nav-item-left"><span>⊞</span> Deals Pipeline</div>
+        <span class="ag-kbd ag-mono">8</span>
+      </a>
+      <a class="ag-nav-item">
+        <div class="ag-nav-item-left"><span>🏢</span> Enterprise Accounts</div>
+      </a>
+      <a class="ag-nav-item">
+        <div class="ag-nav-item-left"><span>✨</span> Lead Triage (AI)</div>
+        <span class="ag-kbd" style="background: var(--ag-ai-tint); color: var(--ag-ai-primary);">Auto</span>
+      </a>
+    </div>
+
+    <div class="ag-nav-section">
+      <div class="ag-nav-label">Objects</div>
+      <a class="ag-nav-item">
+        <div class="ag-nav-item-left"><span>👤</span> People</div>
+      </a>
+      <a class="ag-nav-item">
+        <div class="ag-nav-item-left"><span>🏢</span> Companies</div>
+      </a>
+      <a class="ag-nav-item">
+        <div class="ag-nav-item-left"><span>🤝</span> Partnerships</div>
+      </a>
+      <a class="ag-nav-item">
+        <div class="ag-nav-item-left"><span>⚡</span> Custom Agents</div>
+      </a>
+    </div>
+
+    <div class="ag-sidebar-footer">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="ag-user-avatar">AR</div>
+        <span style="font-weight: 500;">Alex Rivera</span>
+      </div>
+      <span style="color: var(--ag-ink-muted); cursor: pointer;">⚙</span>
+    </div>
+  </aside>
+
+  <!-- 2. Main Stage -->
+  <main class="ag-stage">
+    <!-- Top Navigation Bar -->
+    <header class="ag-top-bar">
+      <div class="ag-breadcrumbs">
+        <span>Workspace</span>
+        <span>/</span>
+        <span>Deals</span>
+        <span>/</span>
+        <strong>Enterprise Q4 Pipeline</strong>
+      </div>
+
+      <div class="ag-top-controls">
+        <!-- Dual-Theme Switcher -->
+        <div class="ag-theme-pill">
+          <button class="ag-theme-btn active" id="btn-warm" onclick="setTheme('warm-canvas')">Warm Canvas</button>
+          <button class="ag-theme-btn" id="btn-onyx" onclick="setTheme('onyx-slate')">Onyx Slate</button>
+        </div>
+        <button class="ag-btn-primary">+ Add Deal</button>
+      </div>
+    </header>
+
+    <!-- Sub-header Toolbar -->
+    <section class="ag-toolbar">
+      <div class="ag-toolbar-left">
+        <!-- View Switcher -->
+        <div class="ag-view-switcher">
+          <button class="ag-view-btn active" id="btn-view-table" onclick="setView('table')">
+            <span>⊞</span> Table
+          </button>
+          <button class="ag-view-btn" id="btn-view-kanban" onclick="setView('kanban')">
+            <span>▥</span> Kanban
+          </button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="ag-filter-pill active">
+          <span>Stage:</span> <strong>All Active (5)</strong>
+          <span class="ag-filter-close">✕</span>
+        </div>
+        <div class="ag-filter-pill">
+          <span>ARR:</span> <strong>> $50,000</strong>
+        </div>
+        <div class="ag-filter-pill" style="border-style: dashed;">
+          <span>+ Filter</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button class="ag-filter-pill">↕ Sort: ARR (High to Low)</button>
+        <button class="ag-filter-pill">Export</button>
+      </div>
+    </section>
+
+    <!-- Content Area (Table + Kanban) -->
+    <div class="ag-content-area">
+      <!-- 1. Table View -->
+      <div class="ag-table-card ag-table-view" id="table-container">
+        <table class="ag-table">
+          <thead>
+            <tr>
+              <th style="width: 36px; text-align: center;"><input type="checkbox"></th>
+              <th style="width: 240px;"><div class="ag-th-content"><span class="ag-th-glyph">Aa</span> Company / Deal</div></th>
+              <th style="width: 140px;"><div class="ag-th-content"><span class="ag-th-glyph">○</span> Stage</div></th>
+              <th style="width: 140px;"><div class="ag-th-content"><span class="ag-th-glyph">👤</span> Owner</div></th>
+              <th style="width: 130px; text-align: right;"><div class="ag-th-content" style="justify-content: flex-end;"><span class="ag-th-glyph">$</span> ARR Value</div></th>
+              <th style="width: 120px;"><div class="ag-th-content"><span class="ag-th-glyph">📅</span> Close Date</div></th>
+              <th style="width: 130px;"><div class="ag-th-content"><span class="ag-th-glyph">✨</span> AI Confidence</div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="openDrawer('GreenLeaf Technologies', 'Enterprise Sustainability Platform', '$120,000', 'Proposal', 'Alex Rivera', '88% ⭐')">
+              <td style="text-align: center;"><input type="checkbox"></td>
+              <td>
+                <div class="ag-cell-record">
+                  <div class="ag-company-avatar">🌿</div>
+                  <span>GreenLeaf Technologies</span>
+                </div>
+              </td>
+              <td><span class="ag-status-pill" data-status="proposal">Proposal</span></td>
+              <td><div class="ag-user-cell"><div class="ag-user-avatar">AR</div> Alex Rivera</div></td>
+              <td style="text-align: right;" class="ag-mono">$120,000</td>
+              <td class="ag-mono">Oct 28, 2026</td>
+              <td><span class="ag-ai-chip">88% ⭐</span></td>
+            </tr>
+            <tr onclick="openDrawer('Stripe Connect Engine', 'Payment infrastructure deal', '$140,000', 'won', 'Isla Vance', '98% ⭐')">
+              <td style="text-align: center;"><input type="checkbox"></td>
+              <td>
+                <div class="ag-cell-record">
+                  <div class="ag-company-avatar">💳</div>
+                  <span>Stripe Connect Engine</span>
+                </div>
+              </td>
+              <td><span class="ag-status-pill" data-status="won">Closed Won</span></td>
+              <td><div class="ag-user-cell"><div class="ag-user-avatar">IV</div> Isla Vance</div></td>
+              <td style="text-align: right;" class="ag-mono">$140,000</td>
+              <td class="ag-mono">Oct 24, 2026</td>
+              <td><span class="ag-ai-chip">98% ⭐</span></td>
+            </tr>
+            <tr onclick="openDrawer('Ramp Corporate Card', 'Expense automation platform', '$85,000', 'demo', 'George Cole', '84% ⭐')">
+              <td style="text-align: center;"><input type="checkbox"></td>
+              <td>
+                <div class="ag-cell-record">
+                  <div class="ag-company-avatar">⚡</div>
+                  <span>Ramp Corporate Card</span>
+                </div>
+              </td>
+              <td><span class="ag-status-pill" data-status="demo">Demo Scheduled</span></td>
+              <td><div class="ag-user-cell"><div class="ag-user-avatar">GC</div> George Cole</div></td>
+              <td style="text-align: right;" class="ag-mono">$85,000</td>
+              <td class="ag-mono">Nov 12, 2026</td>
+              <td><span class="ag-ai-chip">84% ⭐</span></td>
+            </tr>
+            <tr onclick="openDrawer('Harvey Legal Intelligence', 'AI contract audit pipeline', '$210,000', 'disco', 'Theo Sterling', '92% ⭐')">
+              <td style="text-align: center;"><input type="checkbox"></td>
+              <td>
+                <div class="ag-cell-record">
+                  <div class="ag-company-avatar">⚖️</div>
+                  <span>Harvey Legal Intelligence</span>
+                </div>
+              </td>
+              <td><span class="ag-status-pill" data-status="disco">Discovery Call</span></td>
+              <td><div class="ag-user-cell"><div class="ag-user-avatar">TS</div> Theo Sterling</div></td>
+              <td style="text-align: right;" class="ag-mono">$210,000</td>
+              <td class="ag-mono">Dec 01, 2026</td>
+              <td><span class="ag-ai-chip">92% ⭐</span></td>
+            </tr>
+            <tr onclick="openDrawer('Browserbase Sandbox', 'Headless agent VM cluster', '$95,000', 'proposal', 'Alex Rivera', '79% ⭐')">
+              <td style="text-align: center;"><input type="checkbox"></td>
+              <td>
+                <div class="ag-cell-record">
+                  <div class="ag-company-avatar">🌐</div>
+                  <span>Browserbase Sandbox</span>
+                </div>
+              </td>
+              <td><span class="ag-status-pill" data-status="proposal">Proposal</span></td>
+              <td><div class="ag-user-cell"><div class="ag-user-avatar">AR</div> Alex Rivera</div></td>
+              <td style="text-align: right;" class="ag-mono">$95,000</td>
+              <td class="ag-mono">Nov 19, 2026</td>
+              <td><span class="ag-ai-chip">79% ⭐</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Table Aggregation Footer -->
+        <div class="ag-table-footer">
+          <div><strong class="ag-mono">5</strong> records displayed</div>
+          <div class="ag-agg-stats">
+            <div>Pipeline Total: <strong class="ag-mono" style="color: var(--ag-ink);">$650,000</strong></div>
+            <div>Avg AI Likelihood: <strong class="ag-mono" style="color: var(--ag-ai-primary);">88.2%</strong></div>
+            <div>Avg Close Time: <strong class="ag-mono">34 days</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Kanban Board View -->
+      <div class="ag-kanban-board" id="kanban-container">
+        <!-- Col 1: Discovery -->
+        <div class="ag-kanban-col">
+          <div class="ag-kanban-col-header">
+            <span>Discovery (1)</span>
+            <span class="ag-mono">$210,000</span>
+          </div>
+          <div class="ag-kanban-card" onclick="openDrawer('Harvey Legal Intelligence', 'AI contract audit pipeline', '$210,000', 'disco', 'Theo Sterling', '92% ⭐')">
+            <div class="ag-kanban-card-top">
+              <span class="ag-kanban-card-title">Harvey Legal</span>
+              <span class="ag-status-pill" data-status="disco">Disco</span>
+            </div>
+            <p style="font-size: 11px; color: var(--ag-ink-muted);">AI contract audit pipeline</p>
+            <div class="ag-kanban-card-bottom">
+              <div class="ag-user-cell"><div class="ag-user-avatar">TS</div> Theo</div>
+              <strong class="ag-mono">$210,000</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Demo -->
+        <div class="ag-kanban-col">
+          <div class="ag-kanban-col-header">
+            <span>Demo Scheduled (1)</span>
+            <span class="ag-mono">$85,000</span>
+          </div>
+          <div class="ag-kanban-card" onclick="openDrawer('Ramp Corporate Card', 'Expense automation platform', '$85,000', 'demo', 'George Cole', '84% ⭐')">
+            <div class="ag-kanban-card-top">
+              <span class="ag-kanban-card-title">Ramp Card</span>
+              <span class="ag-status-pill" data-status="demo">Demo</span>
+            </div>
+            <p style="font-size: 11px; color: var(--ag-ink-muted);">Expense automation platform</p>
+            <div class="ag-kanban-card-bottom">
+              <div class="ag-user-cell"><div class="ag-user-avatar">GC</div> George</div>
+              <strong class="ag-mono">$85,000</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: Proposal -->
+        <div class="ag-kanban-col">
+          <div class="ag-kanban-col-header">
+            <span>Proposal Sent (2)</span>
+            <span class="ag-mono">$215,000</span>
+          </div>
+          <div class="ag-kanban-card" onclick="openDrawer('GreenLeaf Technologies', 'Enterprise Sustainability Platform', '$120,000', 'Proposal', 'Alex Rivera', '88% ⭐')">
+            <div class="ag-kanban-card-top">
+              <span class="ag-kanban-card-title">GreenLeaf</span>
+              <span class="ag-status-pill" data-status="proposal">Proposal</span>
+            </div>
+            <p style="font-size: 11px; color: var(--ag-ink-muted);">Enterprise Sustainability</p>
+            <div class="ag-kanban-card-bottom">
+              <div class="ag-user-cell"><div class="ag-user-avatar">AR</div> Alex</div>
+              <strong class="ag-mono">$120,000</strong>
+            </div>
+          </div>
+          <div class="ag-kanban-card" onclick="openDrawer('Browserbase Sandbox', 'Headless agent VM cluster', '$95,000', 'proposal', 'Alex Rivera', '79% ⭐')">
+            <div class="ag-kanban-card-top">
+              <span class="ag-kanban-card-title">Browserbase</span>
+              <span class="ag-status-pill" data-status="proposal">Proposal</span>
+            </div>
+            <p style="font-size: 11px; color: var(--ag-ink-muted);">Headless agent VM cluster</p>
+            <div class="ag-kanban-card-bottom">
+              <div class="ag-user-cell"><div class="ag-user-avatar">AR</div> Alex</div>
+              <strong class="ag-mono">$95,000</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4: Closed Won -->
+        <div class="ag-kanban-col">
+          <div class="ag-kanban-col-header">
+            <span>Closed Won (1)</span>
+            <span class="ag-mono">$140,000</span>
+          </div>
+          <div class="ag-kanban-card" onclick="openDrawer('Stripe Connect Engine', 'Payment infrastructure deal', '$140,000', 'won', 'Isla Vance', '98% ⭐')">
+            <div class="ag-kanban-card-top">
+              <span class="ag-kanban-card-title">Stripe Connect</span>
+              <span class="ag-status-pill" data-status="won">Won</span>
+            </div>
+            <p style="font-size: 11px; color: var(--ag-ink-muted);">Payment infrastructure deal</p>
+            <div class="ag-kanban-card-bottom">
+              <div class="ag-user-cell"><div class="ag-user-avatar">IV</div> Isla</div>
+              <strong class="ag-mono">$140,000</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. Slide-Over Record Drawer (540px) -->
+  <div class="ag-drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+  <aside class="ag-drawer" id="record-drawer">
+    <div class="ag-drawer-header">
+      <div class="ag-drawer-nav">
+        <button class="ag-btn-icon" onclick="closeDrawer()">
+          <span>✕</span> Close <kbd class="ag-kbd">Esc</kbd>
+        </button>
+        <div style="display: flex; gap: 6px;">
+          <button class="ag-btn-icon" onclick="navigator.clipboard.writeText(location.href); alert('Copied record link!')">🔗 Link</button>
+          <button class="ag-btn-icon">···</button>
+        </div>
+      </div>
+
+      <div class="ag-drawer-record">
+        <div class="ag-drawer-avatar" id="drawer-avatar">🌿</div>
+        <div class="ag-drawer-titles">
+          <h2 id="drawer-title">GreenLeaf Technologies</h2>
+          <p id="drawer-sub">Enterprise Sustainability Platform · greenleaf.io</p>
+        </div>
+      </div>
+
+      <div class="ag-tabs">
+        <button class="ag-tab active">Overview</button>
+        <button class="ag-tab">Attributes</button>
+        <button class="ag-tab">AI Insights ✨</button>
+        <button class="ag-tab">Activity (14)</button>
+      </div>
+    </div>
+
+    <div class="ag-drawer-body">
+      <!-- AI Thinking / Brief Card -->
+      <div class="ag-ai-thinking-card">
+        <div class="ag-ai-thinking-header">
+          <span class="ag-ai-sparkle-spin">✨</span>
+          <span>Ask Attio Copilot</span>
+        </div>
+        <p class="ag-ai-query-echo" id="drawer-ai-query">"How do I win this deal?"</p>
+        <p class="ag-ai-answer-p" id="drawer-ai-answer">
+          Deal momentum is high (<strong class="ag-mono" id="drawer-ai-score">88% likelihood</strong>). Key blocker is SOC-2 Type II audit sign-off requested during yesterday's stakeholder review with Ashley (VP Eng). Recommend sending the compliance packet before tomorrow's follow-up.
+        </p>
+      </div>
+
+      <!-- Key Attributes -->
+      <div class="ag-attr-grid">
+        <div class="ag-attr-label">ARR Value:</div>
+        <div class="ag-attr-val ag-mono" id="drawer-arr">$120,000 / year</div>
+
+        <div class="ag-attr-label">Stage:</div>
+        <div class="ag-attr-val" id="drawer-stage"><span class="ag-status-pill" data-status="proposal">Proposal</span></div>
+
+        <div class="ag-attr-label">Deal Owner:</div>
+        <div class="ag-attr-val" id="drawer-owner">Alex Rivera</div>
+
+        <div class="ag-attr-label">Employees:</div>
+        <div class="ag-attr-val ag-mono">350 (Auto-enriched)</div>
+
+        <div class="ag-attr-label">Primary Tech:</div>
+        <div class="ag-attr-val">PostgreSQL, Next.js, AWS</div>
+      </div>
+
+      <!-- Activity Timeline -->
+      <div style="font-weight: 600; font-size: 13px; color: var(--ag-ink);">Recent Timeline</div>
+      <div class="ag-activity-feed">
+        <div class="ag-activity-item">
+          <div class="ag-activity-icon">📞</div>
+          <div class="ag-activity-content">
+            <p>Call Intelligence: 28 min meeting recorded</p>
+            <span>Oct 14, 2026 · 3 action items auto-extracted</span>
+          </div>
+        </div>
+        <div class="ag-activity-item">
+          <div class="ag-activity-icon">✉️</div>
+          <div class="ag-activity-content">
+            <p>Proposal v2.4 delivered to procurement</p>
+            <span>Oct 12, 2026 · Sent by Alex Rivera</span>
+          </div>
+        </div>
+        <div class="ag-activity-item">
+          <div class="ag-activity-icon">✨</div>
+          <div class="ag-activity-content">
+            <p>Auto-enriched financials & headcount via Web Agent</p>
+            <span>Oct 10, 2026 · Confidence score 96%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    function setTheme(t) {
+      document.body.setAttribute('data-theme', t);
+      document.getElementById('btn-warm').classList.toggle('active', t === 'warm-canvas');
+      document.getElementById('btn-onyx').classList.toggle('active', t === 'onyx-slate');
+    }
+
+    function setView(view) {
+      const isTable = view === 'table';
+      document.getElementById('table-container').classList.toggle('hidden', !isTable);
+      document.getElementById('kanban-container').classList.toggle('active', !isTable);
+      document.getElementById('btn-view-table').classList.toggle('active', isTable);
+      document.getElementById('btn-view-kanban').classList.toggle('active', !isTable);
+    }
+
+    function openDrawer(title, sub, arr, stage, owner, score) {
+      document.getElementById('drawer-title').innerText = title;
+      document.getElementById('drawer-sub').innerText = sub;
+      document.getElementById('drawer-arr').innerText = arr + ' / year';
+      document.getElementById('drawer-owner').innerText = owner;
+      document.getElementById('drawer-ai-score').innerText = score;
+      
+      const avatarEl = document.getElementById('drawer-avatar');
+      if (title.includes('Stripe')) avatarEl.innerText = '💳';
+      else if (title.includes('Ramp')) avatarEl.innerText = '⚡';
+      else if (title.includes('Harvey')) avatarEl.innerText = '⚖️';
+      else if (title.includes('Browserbase')) avatarEl.innerText = '🌐';
+      else avatarEl.innerText = '🌿';
+
+      document.getElementById('record-drawer').classList.add('open');
+      document.getElementById('drawer-overlay').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('record-drawer').classList.remove('open');
+      document.getElementById('drawer-overlay').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  </script>
+</body>
+</html>

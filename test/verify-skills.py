@@ -101,10 +101,46 @@ def test_animated_icons_skill(report):
     report.assert_true(os.path.isfile(example_html), "mullion-animated-icons.html example exists")
     report.assert_true(os.path.isfile(test_html), "test/animated-icons.html testbed exists")
 
+def test_attio_grid_skill(report):
+    print("\n--- 3. Testing Attio Fluid Object Engine Skill ---")
+    attio_dir = os.path.join(WORKSPACE_DIR, "skills", "attio-grid")
+    skill_md = os.path.join(attio_dir, "SKILL.md")
+    tokens_file = os.path.join(attio_dir, "references", "tokens.css")
+    grid_md = os.path.join(attio_dir, "references", "data-grid.md")
+    drawer_md = os.path.join(attio_dir, "references", "drawer.md")
+    ai_md = os.path.join(attio_dir, "references", "ai-surfaces.md")
+    motion_md = os.path.join(attio_dir, "references", "motion.md")
+    example_html = os.path.join(attio_dir, "examples", "crm-grid.html")
+    test_html = os.path.join(WORKSPACE_DIR, "test", "attio-grid.html")
+
+    report.assert_true(os.path.isfile(skill_md), "skills/attio-grid/SKILL.md exists")
+    if os.path.isfile(skill_md):
+        with open(skill_md) as f: content = f.read()
+        report.assert_true("name: attio-grid" in content, "Skill is labeled 'attio-grid'")
+        report.assert_true("Warm Canvas" in content and "Onyx Slate" in content, "Documents Warm Canvas & Onyx Slate dual themes")
+        report.assert_true("slide-over" in content or "drawer" in content, "Documents slide-over drawer architecture")
+        report.assert_true("Kanban" in content, "Documents Table ↔ Kanban switching")
+        report.assert_true("animated-icons" in content, "Attio references animated-icons enhancer")
+
+    report.assert_true(os.path.isfile(tokens_file), "attio tokens.css exists")
+    if os.path.isfile(tokens_file):
+        with open(tokens_file) as f: css = f.read()
+        for tok in ["--ag-canvas", "--ag-surface-card", "--ag-surface-panel", "--ag-border-grid", "--ag-ink", "--ag-accent", "--ag-ai-primary"]:
+            report.assert_true(tok in css, f"Attio token '{tok}' defined")
+        report.assert_true('[data-theme="onyx-slate"]' in css or '[data-theme="dark"]' in css, "Onyx Slate dark theme defined")
+
+    report.assert_true(os.path.isfile(grid_md), "data-grid.md exists")
+    report.assert_true(os.path.isfile(drawer_md), "drawer.md exists")
+    report.assert_true(os.path.isfile(ai_md), "ai-surfaces.md exists")
+    report.assert_true(os.path.isfile(motion_md), "attio motion.md exists")
+    report.assert_true(os.path.isfile(example_html), "crm-grid.html example exists")
+    report.assert_true(os.path.isfile(test_html), "test/attio-grid.html testbed exists")
+
 def main():
     report = TestReport()
     test_mullion_skill(report)
     test_animated_icons_skill(report)
+    test_attio_grid_skill(report)
 
     print("\n==========================================")
     print("ERP MODERN DESIGN SKILLS HUB TEST REPORT")
