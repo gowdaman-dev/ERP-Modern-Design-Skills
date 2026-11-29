@@ -211,6 +211,13 @@ A horizontal series of 24 tick bars displaying recent execution statuses:
 - Failed: Signal Ember bar (`background: var(--m-signal-ember)`).
 - Queued / Scheduled: Translucent or dashed outline bar.
 
+### 6.4 Animated Icon Enhancements (`animated-icons`)
+To elevate static Mullion interfaces into responsive, tactile instruments, wire up the companion **`animated-icons`** skill:
+- **Rail Squircles (`.m-rail-item`):** Use `<Home01Icon trigger="hover">` or `<Loading01Icon trigger="loop">` to animate navigation affordances on hover and focus.
+- **Approval Actions (`.m-approval-card__actions`):** Primary `Approve ↵` uses `<CheckIcon trigger="click">` with SVG path drawing; `Decline Esc` uses `<Cancel01Icon trigger="click">`.
+- **Workflow Step Status (`.m-step`):** Active running steps display rotating sync gears; failing steps display subtle 12° wobble alert triangles.
+- See [`skills/animated-icons/references/ui-integration.md`](../animated-icons/references/ui-integration.md) for full cross-stack Next.js, React, and Plain HTML/CSS recipes.
+
 ---
 
 ## 7. Anti-Patterns & Strict "Zero-Slop" Rules

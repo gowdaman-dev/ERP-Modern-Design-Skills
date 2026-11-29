@@ -20,11 +20,12 @@ curl -fsSL https://raw.githubusercontent.com/gowdaman-dev/ERP-Modern-Design-Skil
 
 ---
 
-## Registered Design Skills
+## Registered Design Skills & Enhancers
 
-| Skill Label | Design System Name | Archetype & Aesthetic | Primary Domain |
+| Skill Label | Skill Name | Archetype & Aesthetic | Primary Domain |
 | :--- | :--- | :--- | :--- |
 | **`mullion`** | **Mullion Ops Design System** | Neo-Industrial Hardware, Tactile Multi-layer Elevation, 3D Bevels & Chiclet Keys | Workflow engines, queue telemetry, incident consoles, B2B ERPs |
+| **`animated-icons`** | **Enterprise Animated Icons Engine** | Interactive Micro-Motion (Hover, Click, Loop, State) across Next.js, React, HTML | Enhancer for navigation rails, approval buttons, step nodes, telemetry |
 
 ---
 

@@ -21,9 +21,10 @@ Enterprise platforms—such as **Modern ERPs, workflow orchestrators, data pipel
 
 Use this matrix to determine which design skill fits your application:
 
-| Skill Label | Design System Name | Visual DNA & Archetype | Best Suited For | Key Signatures |
+| Skill Label | Design System / Enhancer Name | Visual DNA & Archetype | Best Suited For | Key Signatures |
 | :--- | :--- | :--- | :--- | :--- |
 | **`mullion`** | **Mullion Ops Design System** | Neo-Industrial Hardware, Tactile Multi-layer Elevation, Extruded Bevels | Ops consoles, workflow automation, queue monitors, incident tools, ERP ledgers | Frost & Graphite dual themes, Lime/Mint/Amber/Periwinkle accents, 3D beveled buttons, chiclet keycaps, Halftone/Ridgelines/Skyline charts |
+| **`animated-icons`** | **Enterprise Animated Icons Engine** | Micro-Interactive Icon States (Hover, Click, Loop, State) across Next.js, React, HTML | Enhances navigation rails, approval actions, step statuses, and telemetry | Primary: AnimateIcons (1,500+ Lucide & HugeIcons), Secondary: lucide-animated (Motion). Cross-stack Next.js, React, and Plain HTML/CSS |
 | *`linear-ops`* *(Planned)* | Linear High-Density | Monochromatic keyboard-first speed, sharp hairlines, subtle glass | Issue trackers, agile project engines, sprint dashboards | Ultra-fast inline shortcuts, micro-badges, monochromatic status dots |
 | *`tactical-grid`* *(Planned)* | Foundry Mission-Critical | High-contrast geospatial, tabular matrix, dark-first intelligence | Fleet management, supply chain logistics, threat monitoring | Monospace-dense grids, radar/matrix widgets, status alert amber/red stripes |
 
