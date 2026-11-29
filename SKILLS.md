@@ -86,6 +86,9 @@ Once a skill is installed in your project's `.agents/skills/<skill-name>` (or gl
 ### Recipe 3: Auditing an Existing Enterprise UI
 > *"Review this dashboard component against the `mullion` design system rules. Eliminate any generic AI slop (blurry purple glow blobs, pulsing status dots, flat un-beveled buttons) and re-skin it with multi-layer tactile elevation, beveled pill buttons, chiclet `<kbd>` caps, and strict `tabular-nums` formatting."*
 
+### Recipe 4: Supercharging UI with the `animated-icons` Sub-Skill
+> *"Use the `mullion` skill together with its companion `animated-icons` enhancer to design an interactive approval queue. Ensure the 76px rail navigation icons trigger subtle micro-actions on hover, the primary 'Approve' and 'Decline' actions perform animated SVG checkmarks/cancels on click, and the active step displays a rotating sync state from AnimateIcons."*
+
 ---
 
 ## 5. Specification for Contributing Future Design Skills
@@ -109,5 +112,5 @@ skills/<skill-name>/
 ### Required Verification
 Before submitting a new design skill:
 1. Add test coverage in [`test/`](file:///home/gowdaman/Projects/personal/portfolio/Modern%20ERP%20Design%20Skill/test/).
-2. Add assertions in [`test/verify-mullion.py`](file:///home/gowdaman/Projects/personal/portfolio/Modern%20ERP%20Design%20Skill/test/verify-mullion.py) or create `test/verify-<skill-name>.py`.
+2. Add assertions in [`test/verify-skills.py`](file:///home/gowdaman/Projects/personal/portfolio/Modern%20ERP%20Design%20Skill/test/verify-skills.py).
 3. Verify that all tokens, SVG defs, and contrast ratios pass 100% automated verification.
