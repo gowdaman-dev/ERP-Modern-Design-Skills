@@ -22,7 +22,97 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 1. Left Sidebar Navigation (256px) */
+    /* ==========================================================================
+       ANIMATED ICONS (AnimateIcons Engine · SVG + CSS Micro-Interactions)
+       ========================================================================== */
+    .anim-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      flex-shrink: 0;
+      transition: transform 140ms ease, color 140ms ease;
+    }
+    .anim-icon svg {
+      display: block;
+      overflow: visible;
+    }
+
+    /* Icon 1: Table Grid Toggle (Staggers cells on hover) */
+    .btn-view:hover .icon-table rect:nth-child(1) { transform: translate(-1px, -1px); transition: transform 120ms ease; }
+    .btn-view:hover .icon-table rect:nth-child(2) { transform: translate(1px, -1px); transition: transform 120ms ease; }
+    .btn-view:hover .icon-table rect:nth-child(3) { transform: translate(-1px, 1px); transition: transform 120ms ease; }
+    .btn-view:hover .icon-table rect:nth-child(4) { transform: translate(1px, 1px); transition: transform 120ms ease; }
+
+    /* Icon 2: Kanban Toggle (Cards rise on hover) */
+    .btn-view:hover .icon-kanban path.kb-col-1 { transform: translateY(-1.5px); transition: transform 140ms ease; }
+    .btn-view:hover .icon-kanban path.kb-col-2 { transform: translateY(-2.5px); transition: transform 140ms ease 40ms; }
+    .btn-view:hover .icon-kanban path.kb-col-3 { transform: translateY(-1px); transition: transform 140ms ease 80ms; }
+
+    /* Icon 3: Sparkles (AI Thinking & Auto-Enrichment) */
+    .icon-sparkles-loop {
+      animation: ag-sparkle-rotate 4s linear infinite;
+      transform-origin: center;
+    }
+    .icon-sparkles-pulse {
+      animation: ag-sparkle-pulse 2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes ag-sparkle-rotate {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes ag-sparkle-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 4px var(--ag-ai-primary)); }
+    }
+
+    /* Icon 4: Search Magnifier Pulse on hover */
+    .ag-search-bar:hover .icon-search {
+      transform: scale(1.12) rotate(-8deg);
+      color: var(--ag-ink);
+    }
+
+    /* Icon 5: Sidebar Nav Hover Micro-Actions */
+    .ag-nav-item:hover .icon-funnel { transform: translateY(-1px); }
+    .ag-nav-item:hover .icon-building { transform: scale(1.1); }
+    .ag-nav-item:hover .icon-users { transform: translateX(1px); }
+    .ag-nav-item:hover .icon-handshake { transform: rotate(-5deg); }
+    .ag-nav-item:hover .icon-bot { transform: scale(1.12); }
+    .ag-nav-item:hover .icon-gear, .ag-sidebar-footer:hover .icon-gear {
+      transform: rotate(45deg);
+      transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Icon 6: Phone Receiver Vibration on hover */
+    .ag-activity-item:hover .icon-phone {
+      animation: ag-phone-ring 400ms ease-in-out;
+      transform-origin: center;
+    }
+    @keyframes ag-phone-ring {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-15deg); }
+      40% { transform: rotate(15deg); }
+      60% { transform: rotate(-10deg); }
+      80% { transform: rotate(10deg); }
+    }
+
+    /* Icon 7: Mail Envelope Flap on hover */
+    .ag-activity-item:hover .icon-mail {
+      transform: translateY(-2px);
+      transition: transform 160ms ease;
+    }
+
+    /* Icon 8: External Link on hover */
+    .btn-icon-link:hover .icon-link-out {
+      transform: translate(1px, -1px);
+      transition: transform 120ms ease;
+    }
+
+    /* ==========================================================================
+       LAYOUT SHELL (256px Sidebar + Main Stage)
+       ========================================================================== */
     .ag-sidebar {
       width: var(--ag-sidebar-width);
       background: var(--ag-surface-panel);
@@ -57,8 +147,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
     }
 
     .ag-search-bar {
@@ -90,28 +181,28 @@
     }
 
     .ag-nav-section {
-      padding: 12px 8px;
+      padding: 10px 8px;
     }
     .ag-nav-label {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 650;
       color: var(--ag-ink-faint);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       padding: 4px 10px 6px;
     }
     .ag-nav-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: var(--ag-radius-s);
       font-size: 13px;
       font-weight: 450;
       color: var(--ag-ink-2);
       cursor: pointer;
       text-decoration: none;
-      transition: background 120ms ease;
+      transition: background 120ms ease, color 120ms ease;
     }
     .ag-nav-item:hover {
       background: var(--ag-surface-hover);
@@ -200,7 +291,7 @@
       font-weight: 600;
     }
 
-    /* Sub-header Toolbar (View Switcher, Filters, Sort) */
+    /* Sub-header Toolbar */
     .ag-toolbar {
       padding: 10px 24px;
       display: flex;
@@ -278,10 +369,12 @@
       color: var(--ag-ink-faint);
       font-size: 13px;
       line-height: 1;
+      display: inline-flex;
+      align-items: center;
     }
     .ag-filter-close:hover { color: var(--ag-ink); }
 
-    /* Button Primary & Secondary */
+    /* Button Primary */
     .ag-btn-primary {
       display: inline-flex;
       align-items: center;
@@ -339,11 +432,6 @@
       align-items: center;
       gap: 6px;
     }
-    .ag-th-glyph {
-      font-family: var(--ag-font-mono);
-      font-size: 11px;
-      color: var(--ag-ink-faint);
-    }
 
     .ag-table td {
       padding: 8px 14px;
@@ -372,15 +460,15 @@
       font-weight: 550;
     }
     .ag-company-avatar {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      background: var(--ag-surface-well);
-      border: 1px solid var(--ag-border-medium);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
     .ag-user-cell {
       display: flex;
@@ -400,6 +488,7 @@
       justify-content: center;
       font-size: 10px;
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     /* Status Capsule */
@@ -620,7 +709,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      flex-shrink: 0;
     }
     .ag-drawer-titles h2 {
       font-size: 18px;
@@ -649,6 +738,9 @@
       border: none;
       cursor: pointer;
       position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .ag-tab:hover { color: var(--ag-ink); }
     .ag-tab.active {
@@ -706,14 +798,6 @@
       font-weight: 600;
       color: var(--ag-ai-primary);
     }
-    .ag-ai-sparkle-spin {
-      display: inline-block;
-      animation: ag-spin 6s linear infinite;
-    }
-    @keyframes ag-spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
     .ag-ai-query-echo {
       font-size: 13px;
       font-weight: 550;
@@ -760,6 +844,8 @@
       border-radius: var(--ag-radius-m);
       border: 1px solid var(--ag-border-subtle);
       font-size: 12px;
+      align-items: center;
+      cursor: pointer;
     }
     .ag-activity-icon {
       width: 28px;
@@ -770,8 +856,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
       flex-shrink: 0;
+      color: var(--ag-ink-2);
     }
     .ag-activity-content p {
       color: var(--ag-ink);
@@ -785,64 +871,154 @@
 </head>
 <body data-theme="warm-canvas">
 
-  <!-- 1. Left Sidebar -->
+  <!-- 1. Left Sidebar Navigation (256px) -->
   <aside class="ag-sidebar">
     <div class="ag-sidebar-header">
       <div class="ag-workspace-badge">
-        <div class="ag-workspace-logo">A</div>
+        <div class="ag-workspace-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/>
+          </svg>
+        </div>
         <span>Basepoint</span>
       </div>
-      <span style="font-size: 11px; color: var(--ag-ink-muted);">PRO</span>
+      <span class="ag-kbd" style="font-size: 9px; font-weight: 600;">PRO</span>
     </div>
 
-    <div class="ag-search-bar" onclick="alert('Command Palette (⌘K) — Search records, agents, attributes...')">
-      <span>Search or ask...</span>
+    <!-- Search / ⌘K Palette -->
+    <div class="ag-search-bar" onclick="alert('Command Palette (⌘K) — Search records, attributes, and agents...')">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="anim-icon icon-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </span>
+        <span>Search or ask...</span>
+      </div>
       <kbd class="ag-kbd">⌘K</kbd>
     </div>
 
+    <!-- Favorites Section -->
     <div class="ag-nav-section">
       <div class="ag-nav-label">Favorites</div>
       <a class="ag-nav-item active">
-        <div class="ag-nav-item-left"><span>⊞</span> Deals Pipeline</div>
-        <span class="ag-kbd ag-mono">8</span>
+        <div class="ag-nav-item-left">
+          <span class="anim-icon icon-funnel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+          </span>
+          <span>Deals Pipeline</span>
+        </div>
+        <span class="ag-kbd ag-mono">5</span>
       </a>
       <a class="ag-nav-item">
-        <div class="ag-nav-item-left"><span>🏢</span> Enterprise Accounts</div>
+        <div class="ag-nav-item-left">
+          <span class="anim-icon icon-building">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+              <line x1="9" y1="22" x2="9" y2="22.01"></line>
+              <line x1="15" y1="22" x2="15" y2="22.01"></line>
+              <line x1="9" y1="6" x2="9" y2="6.01"></line>
+              <line x1="15" y1="6" x2="15" y2="6.01"></line>
+              <line x1="9" y1="10" x2="9" y2="10.01"></line>
+              <line x1="15" y1="10" x2="15" y2="10.01"></line>
+              <line x1="9" y1="14" x2="9" y2="14.01"></line>
+              <line x1="15" y1="14" x2="15" y2="14.01"></line>
+            </svg>
+          </span>
+          <span>Enterprise Accounts</span>
+        </div>
       </a>
       <a class="ag-nav-item">
-        <div class="ag-nav-item-left"><span>✨</span> Lead Triage (AI)</div>
+        <div class="ag-nav-item-left">
+          <span class="anim-icon icon-sparkles-pulse" style="color: var(--ag-ai-primary);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/>
+            </svg>
+          </span>
+          <span>Lead Triage (AI)</span>
+        </div>
         <span class="ag-kbd" style="background: var(--ag-ai-tint); color: var(--ag-ai-primary);">Auto</span>
       </a>
     </div>
 
+    <!-- Objects Section -->
     <div class="ag-nav-section">
       <div class="ag-nav-label">Objects</div>
       <a class="ag-nav-item">
-        <div class="ag-nav-item-left"><span>👤</span> People</div>
+        <div class="ag-nav-item-left">
+          <span class="anim-icon icon-users">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span>People</span>
+        </div>
       </a>
       <a class="ag-nav-item">
-        <div class="ag-nav-item-left"><span>🏢</span> Companies</div>
+        <div class="ag-nav-item-left">
+          <span class="anim-icon icon-building">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l8-4v18"></path>
+              <path d="M19 21V11l-6-4"></path>
+            </svg>
+          </span>
+          <span>Companies</span>
+        </div>
       </a>
       <a class="ag-nav-item">
-        <div class="ag-nav-item-left"><span>🤝</span> Partnerships</div>
+        <div class="ag-nav-item-left">
+          <span class="anim-icon icon-handshake">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+            </svg>
+          </span>
+          <span>Partnerships</span>
+        </div>
       </a>
       <a class="ag-nav-item">
-        <div class="ag-nav-item-left"><span>⚡</span> Custom Agents</div>
+        <div class="ag-nav-item-left">
+          <span class="anim-icon icon-bot">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+              <line x1="8" y1="16" x2="8" y2="16.01"></line>
+              <line x1="16" y1="16" x2="16" y2="16.01"></line>
+            </svg>
+          </span>
+          <span>Custom Agents</span>
+        </div>
       </a>
     </div>
 
+    <!-- Sidebar User Footer -->
     <div class="ag-sidebar-footer">
       <div style="display: flex; align-items: center; gap: 8px;">
         <div class="ag-user-avatar">AR</div>
         <span style="font-weight: 500;">Alex Rivera</span>
       </div>
-      <span style="color: var(--ag-ink-muted); cursor: pointer;">⚙</span>
+      <span class="anim-icon icon-gear" style="color: var(--ag-ink-muted); cursor: pointer;" title="Workspace Settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </span>
     </div>
   </aside>
 
   <!-- 2. Main Stage -->
   <main class="ag-stage">
-    <!-- Top Navigation Bar -->
+    <!-- Top Bar -->
     <header class="ag-top-bar">
       <div class="ag-breadcrumbs">
         <span>Workspace</span>
@@ -858,39 +1034,69 @@
           <button class="ag-theme-btn active" id="btn-warm" onclick="setTheme('warm-canvas')">Warm Canvas</button>
           <button class="ag-theme-btn" id="btn-onyx" onclick="setTheme('onyx-slate')">Onyx Slate</button>
         </div>
-        <button class="ag-btn-primary">+ Add Deal</button>
+        <button class="ag-btn-primary">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add Deal
+        </button>
       </div>
     </header>
 
-    <!-- Sub-header Toolbar -->
+    <!-- Sub-header Toolbar (View Switcher, Filter Pills) -->
     <section class="ag-toolbar">
       <div class="ag-toolbar-left">
-        <!-- View Switcher -->
+        <!-- View Switcher with Animated Icons -->
         <div class="ag-view-switcher">
-          <button class="ag-view-btn active" id="btn-view-table" onclick="setView('table')">
-            <span>⊞</span> Table
+          <button class="ag-view-btn btn-view active" id="btn-view-table" onclick="setView('table')">
+            <span class="anim-icon icon-table">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/>
+                <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/>
+                <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/>
+                <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+            </span>
+            <span>Table</span>
           </button>
-          <button class="ag-view-btn" id="btn-view-kanban" onclick="setView('kanban')">
-            <span>▥</span> Kanban
+          <button class="ag-view-btn btn-view" id="btn-view-kanban" onclick="setView('kanban')">
+            <span class="anim-icon icon-kanban">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path class="kb-col-1" d="M1 2C1 1.44772 1.44772 1 2 1H3.8C4.35228 1 4.8 1.44772 4.8 2V12C4.8 12.5523 4.35228 13 3.8 13H2C1.44772 13 1 12.5523 1 12V2Z" stroke="currentColor" stroke-width="1.3"/>
+                <path class="kb-col-2" d="M5.6 2C5.6 1.44772 6.04772 1 6.6 1H8.4C8.95228 1 9.4 1.44772 9.4 2V9C9.4 9.55228 8.95228 10 8.4 10H6.6C6.04772 10 5.6 9.55228 5.6 9V2Z" stroke="currentColor" stroke-width="1.3"/>
+                <path class="kb-col-3" d="M10.2 2C10.2 1.44772 10.6477 1 11.2 1H13C13.5523 1 14 1.44772 14 2V11C14 11.5523 13.5523 12 13 12H11.2C10.6477 12 10.2 11.5523 10.2 11V2Z" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+            </span>
+            <span>Kanban</span>
           </button>
         </div>
 
-        <!-- Filter Pills -->
+        <!-- Filter Pills with AnimateIcons micro-actions -->
         <div class="ag-filter-pill active">
-          <span>Stage:</span> <strong>All Active (5)</strong>
-          <span class="ag-filter-close">✕</span>
+          <span style="color: var(--ag-ink-muted);">Stage:</span> <strong>All Active (5)</strong>
+          <span class="ag-filter-close" title="Remove filter">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </span>
         </div>
         <div class="ag-filter-pill">
-          <span>ARR:</span> <strong>> $50,000</strong>
+          <span style="color: var(--ag-ink-muted);">ARR:</span> <strong>> $50,000</strong>
+          <span class="ag-filter-close" title="Remove filter">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </span>
         </div>
         <div class="ag-filter-pill" style="border-style: dashed;">
-          <span>+ Filter</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Filter</span>
         </div>
       </div>
 
       <div style="display: flex; align-items: center; gap: 8px;">
-        <button class="ag-filter-pill">↕ Sort: ARR (High to Low)</button>
-        <button class="ag-filter-pill">Export</button>
+        <button class="ag-filter-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 16 4 4 4-4"></path><path d="M7 20V4"></path><path d="m21 8-4-4-4 4"></path><path d="M17 4v16"></path></svg>
+          Sort: ARR (High to Low)
+        </button>
+        <button class="ag-filter-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Export
+        </button>
       </div>
     </section>
 
@@ -902,20 +1108,65 @@
           <thead>
             <tr>
               <th style="width: 36px; text-align: center;"><input type="checkbox"></th>
-              <th style="width: 240px;"><div class="ag-th-content"><span class="ag-th-glyph">Aa</span> Company / Deal</div></th>
-              <th style="width: 140px;"><div class="ag-th-content"><span class="ag-th-glyph">○</span> Stage</div></th>
-              <th style="width: 140px;"><div class="ag-th-content"><span class="ag-th-glyph">👤</span> Owner</div></th>
-              <th style="width: 130px; text-align: right;"><div class="ag-th-content" style="justify-content: flex-end;"><span class="ag-th-glyph">$</span> ARR Value</div></th>
-              <th style="width: 120px;"><div class="ag-th-content"><span class="ag-th-glyph">📅</span> Close Date</div></th>
-              <th style="width: 130px;"><div class="ag-th-content"><span class="ag-th-glyph">✨</span> AI Confidence</div></th>
+              <th style="width: 250px;">
+                <div class="ag-th-content">
+                  <span class="anim-icon" style="color: var(--ag-ink-faint);">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                  </span>
+                  Company / Deal
+                </div>
+              </th>
+              <th style="width: 140px;">
+                <div class="ag-th-content">
+                  <span class="anim-icon" style="color: var(--ag-ink-faint);">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>
+                  </span>
+                  Stage
+                </div>
+              </th>
+              <th style="width: 140px;">
+                <div class="ag-th-content">
+                  <span class="anim-icon" style="color: var(--ag-ink-faint);">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  </span>
+                  Owner
+                </div>
+              </th>
+              <th style="width: 130px; text-align: right;">
+                <div class="ag-th-content" style="justify-content: flex-end;">
+                  <span class="anim-icon" style="color: var(--ag-ink-faint);">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                  </span>
+                  ARR Value
+                </div>
+              </th>
+              <th style="width: 120px;">
+                <div class="ag-th-content">
+                  <span class="anim-icon" style="color: var(--ag-ink-faint);">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  </span>
+                  Close Date
+                </div>
+              </th>
+              <th style="width: 130px;">
+                <div class="ag-th-content">
+                  <span class="anim-icon" style="color: var(--ag-ai-primary);">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg>
+                  </span>
+                  AI Confidence
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody>
-            <tr onclick="openDrawer('GreenLeaf Technologies', 'Enterprise Sustainability Platform', '$120,000', 'Proposal', 'Alex Rivera', '88% ⭐')">
+            <!-- Row 1: GreenLeaf -->
+            <tr onclick="openDrawer('GreenLeaf Technologies', 'Enterprise Sustainability Platform', '$120,000', 'proposal', 'Alex Rivera', '88% Likelihood')">
               <td style="text-align: center;"><input type="checkbox"></td>
               <td>
                 <div class="ag-cell-record">
-                  <div class="ag-company-avatar">🌿</div>
+                  <div class="ag-company-avatar" style="background: rgba(16, 185, 129, 0.12); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.25);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                  </div>
                   <span>GreenLeaf Technologies</span>
                 </div>
               </td>
@@ -923,13 +1174,22 @@
               <td><div class="ag-user-cell"><div class="ag-user-avatar">AR</div> Alex Rivera</div></td>
               <td style="text-align: right;" class="ag-mono">$120,000</td>
               <td class="ag-mono">Oct 28, 2026</td>
-              <td><span class="ag-ai-chip">88% ⭐</span></td>
+              <td>
+                <span class="ag-ai-chip">
+                  <span class="anim-icon icon-sparkles-pulse" style="color: var(--ag-ai-primary);"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg></span>
+                  88%
+                </span>
+              </td>
             </tr>
-            <tr onclick="openDrawer('Stripe Connect Engine', 'Payment infrastructure deal', '$140,000', 'won', 'Isla Vance', '98% ⭐')">
+
+            <!-- Row 2: Stripe Connect -->
+            <tr onclick="openDrawer('Stripe Connect Engine', 'Payment infrastructure deal', '$140,000', 'won', 'Isla Vance', '98% Likelihood')">
               <td style="text-align: center;"><input type="checkbox"></td>
               <td>
                 <div class="ag-cell-record">
-                  <div class="ag-company-avatar">💳</div>
+                  <div class="ag-company-avatar" style="background: rgba(99, 91, 255, 0.12); color: #635BFF; border: 1px solid rgba(99, 91, 255, 0.25);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C17.74.887 15.42.27 12.82.27 6.945.27 3.02 3.393 3.02 8.423c0 6.64 8.784 5.922 8.784 8.948 0 .979-.824 1.453-2.193 1.453-2.457 0-5.385-1.127-7.25-2.19l-.914 5.613c2.09 1.05 5.092 1.706 7.893 1.706 6.093 0 10.22-3.003 10.22-8.19 0-7.05-8.584-6.02-8.584-8.613z"/></svg>
+                  </div>
                   <span>Stripe Connect Engine</span>
                 </div>
               </td>
@@ -937,13 +1197,22 @@
               <td><div class="ag-user-cell"><div class="ag-user-avatar">IV</div> Isla Vance</div></td>
               <td style="text-align: right;" class="ag-mono">$140,000</td>
               <td class="ag-mono">Oct 24, 2026</td>
-              <td><span class="ag-ai-chip">98% ⭐</span></td>
+              <td>
+                <span class="ag-ai-chip">
+                  <span class="anim-icon icon-sparkles-pulse" style="color: var(--ag-ai-primary);"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg></span>
+                  98%
+                </span>
+              </td>
             </tr>
-            <tr onclick="openDrawer('Ramp Corporate Card', 'Expense automation platform', '$85,000', 'demo', 'George Cole', '84% ⭐')">
+
+            <!-- Row 3: Ramp Corporate Card -->
+            <tr onclick="openDrawer('Ramp Corporate Card', 'Expense automation platform', '$85,000', 'demo', 'George Cole', '84% Likelihood')">
               <td style="text-align: center;"><input type="checkbox"></td>
               <td>
                 <div class="ag-cell-record">
-                  <div class="ag-company-avatar">⚡</div>
+                  <div class="ag-company-avatar" style="background: rgba(234, 179, 8, 0.12); color: #EAB308; border: 1px solid rgba(234, 179, 8, 0.25);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
+                  </div>
                   <span>Ramp Corporate Card</span>
                 </div>
               </td>
@@ -951,13 +1220,22 @@
               <td><div class="ag-user-cell"><div class="ag-user-avatar">GC</div> George Cole</div></td>
               <td style="text-align: right;" class="ag-mono">$85,000</td>
               <td class="ag-mono">Nov 12, 2026</td>
-              <td><span class="ag-ai-chip">84% ⭐</span></td>
+              <td>
+                <span class="ag-ai-chip">
+                  <span class="anim-icon icon-sparkles-pulse" style="color: var(--ag-ai-primary);"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg></span>
+                  84%
+                </span>
+              </td>
             </tr>
-            <tr onclick="openDrawer('Harvey Legal Intelligence', 'AI contract audit pipeline', '$210,000', 'disco', 'Theo Sterling', '92% ⭐')">
+
+            <!-- Row 4: Harvey Legal -->
+            <tr onclick="openDrawer('Harvey Legal Intelligence', 'AI contract audit pipeline', '$210,000', 'disco', 'Theo Sterling', '92% Likelihood')">
               <td style="text-align: center;"><input type="checkbox"></td>
               <td>
                 <div class="ag-cell-record">
-                  <div class="ag-company-avatar">⚖️</div>
+                  <div class="ag-company-avatar" style="background: rgba(59, 130, 246, 0.12); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.25);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>
+                  </div>
                   <span>Harvey Legal Intelligence</span>
                 </div>
               </td>
@@ -965,13 +1243,22 @@
               <td><div class="ag-user-cell"><div class="ag-user-avatar">TS</div> Theo Sterling</div></td>
               <td style="text-align: right;" class="ag-mono">$210,000</td>
               <td class="ag-mono">Dec 01, 2026</td>
-              <td><span class="ag-ai-chip">92% ⭐</span></td>
+              <td>
+                <span class="ag-ai-chip">
+                  <span class="anim-icon icon-sparkles-pulse" style="color: var(--ag-ai-primary);"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg></span>
+                  92%
+                </span>
+              </td>
             </tr>
-            <tr onclick="openDrawer('Browserbase Sandbox', 'Headless agent VM cluster', '$95,000', 'proposal', 'Alex Rivera', '79% ⭐')">
+
+            <!-- Row 5: Browserbase Sandbox -->
+            <tr onclick="openDrawer('Browserbase Sandbox', 'Headless agent VM cluster', '$95,000', 'proposal', 'Alex Rivera', '79% Likelihood')">
               <td style="text-align: center;"><input type="checkbox"></td>
               <td>
                 <div class="ag-cell-record">
-                  <div class="ag-company-avatar">🌐</div>
+                  <div class="ag-company-avatar" style="background: rgba(14, 165, 233, 0.12); color: #0EA5E9; border: 1px solid rgba(14, 165, 233, 0.25);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  </div>
                   <span>Browserbase Sandbox</span>
                 </div>
               </td>
@@ -979,7 +1266,12 @@
               <td><div class="ag-user-cell"><div class="ag-user-avatar">AR</div> Alex Rivera</div></td>
               <td style="text-align: right;" class="ag-mono">$95,000</td>
               <td class="ag-mono">Nov 19, 2026</td>
-              <td><span class="ag-ai-chip">79% ⭐</span></td>
+              <td>
+                <span class="ag-ai-chip">
+                  <span class="anim-icon icon-sparkles-pulse" style="color: var(--ag-ai-primary);"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg></span>
+                  79%
+                </span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -1003,7 +1295,7 @@
             <span>Discovery (1)</span>
             <span class="ag-mono">$210,000</span>
           </div>
-          <div class="ag-kanban-card" onclick="openDrawer('Harvey Legal Intelligence', 'AI contract audit pipeline', '$210,000', 'disco', 'Theo Sterling', '92% ⭐')">
+          <div class="ag-kanban-card" onclick="openDrawer('Harvey Legal Intelligence', 'AI contract audit pipeline', '$210,000', 'disco', 'Theo Sterling', '92% Likelihood')">
             <div class="ag-kanban-card-top">
               <span class="ag-kanban-card-title">Harvey Legal</span>
               <span class="ag-status-pill" data-status="disco">Disco</span>
@@ -1022,7 +1314,7 @@
             <span>Demo Scheduled (1)</span>
             <span class="ag-mono">$85,000</span>
           </div>
-          <div class="ag-kanban-card" onclick="openDrawer('Ramp Corporate Card', 'Expense automation platform', '$85,000', 'demo', 'George Cole', '84% ⭐')">
+          <div class="ag-kanban-card" onclick="openDrawer('Ramp Corporate Card', 'Expense automation platform', '$85,000', 'demo', 'George Cole', '84% Likelihood')">
             <div class="ag-kanban-card-top">
               <span class="ag-kanban-card-title">Ramp Card</span>
               <span class="ag-status-pill" data-status="demo">Demo</span>
@@ -1041,7 +1333,7 @@
             <span>Proposal Sent (2)</span>
             <span class="ag-mono">$215,000</span>
           </div>
-          <div class="ag-kanban-card" onclick="openDrawer('GreenLeaf Technologies', 'Enterprise Sustainability Platform', '$120,000', 'Proposal', 'Alex Rivera', '88% ⭐')">
+          <div class="ag-kanban-card" onclick="openDrawer('GreenLeaf Technologies', 'Enterprise Sustainability Platform', '$120,000', 'proposal', 'Alex Rivera', '88% Likelihood')">
             <div class="ag-kanban-card-top">
               <span class="ag-kanban-card-title">GreenLeaf</span>
               <span class="ag-status-pill" data-status="proposal">Proposal</span>
@@ -1052,7 +1344,7 @@
               <strong class="ag-mono">$120,000</strong>
             </div>
           </div>
-          <div class="ag-kanban-card" onclick="openDrawer('Browserbase Sandbox', 'Headless agent VM cluster', '$95,000', 'proposal', 'Alex Rivera', '79% ⭐')">
+          <div class="ag-kanban-card" onclick="openDrawer('Browserbase Sandbox', 'Headless agent VM cluster', '$95,000', 'proposal', 'Alex Rivera', '79% Likelihood')">
             <div class="ag-kanban-card-top">
               <span class="ag-kanban-card-title">Browserbase</span>
               <span class="ag-status-pill" data-status="proposal">Proposal</span>
@@ -1071,7 +1363,7 @@
             <span>Closed Won (1)</span>
             <span class="ag-mono">$140,000</span>
           </div>
-          <div class="ag-kanban-card" onclick="openDrawer('Stripe Connect Engine', 'Payment infrastructure deal', '$140,000', 'won', 'Isla Vance', '98% ⭐')">
+          <div class="ag-kanban-card" onclick="openDrawer('Stripe Connect Engine', 'Payment infrastructure deal', '$140,000', 'won', 'Isla Vance', '98% Likelihood')">
             <div class="ag-kanban-card-top">
               <span class="ag-kanban-card-title">Stripe Connect</span>
               <span class="ag-status-pill" data-status="won">Won</span>
@@ -1093,16 +1385,26 @@
     <div class="ag-drawer-header">
       <div class="ag-drawer-nav">
         <button class="ag-btn-icon" onclick="closeDrawer()">
-          <span>✕</span> Close <kbd class="ag-kbd">Esc</kbd>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          Close <kbd class="ag-kbd">Esc</kbd>
         </button>
         <div style="display: flex; gap: 6px;">
-          <button class="ag-btn-icon" onclick="navigator.clipboard.writeText(location.href); alert('Copied record link!')">🔗 Link</button>
-          <button class="ag-btn-icon">···</button>
+          <button class="ag-btn-icon btn-icon-link" onclick="navigator.clipboard.writeText(location.href); alert('Copied record link!')">
+            <span class="anim-icon icon-link-out">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            </span>
+            Link
+          </button>
+          <button class="ag-btn-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          </button>
         </div>
       </div>
 
       <div class="ag-drawer-record">
-        <div class="ag-drawer-avatar" id="drawer-avatar">🌿</div>
+        <div class="ag-drawer-avatar" id="drawer-avatar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+        </div>
         <div class="ag-drawer-titles">
           <h2 id="drawer-title">GreenLeaf Technologies</h2>
           <p id="drawer-sub">Enterprise Sustainability Platform · greenleaf.io</p>
@@ -1112,8 +1414,13 @@
       <div class="ag-tabs">
         <button class="ag-tab active">Overview</button>
         <button class="ag-tab">Attributes</button>
-        <button class="ag-tab">AI Insights ✨</button>
-        <button class="ag-tab">Activity (14)</button>
+        <button class="ag-tab">
+          AI Insights 
+          <span class="anim-icon icon-sparkles-loop" style="color: var(--ag-ai-primary);">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg>
+          </span>
+        </button>
+        <button class="ag-tab">Activity <span class="ag-kbd ag-mono">14</span></button>
       </div>
     </div>
 
@@ -1121,7 +1428,9 @@
       <!-- AI Thinking / Brief Card -->
       <div class="ag-ai-thinking-card">
         <div class="ag-ai-thinking-header">
-          <span class="ag-ai-sparkle-spin">✨</span>
+          <span class="anim-icon icon-sparkles-loop">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg>
+          </span>
           <span>Ask Attio Copilot</span>
         </div>
         <p class="ag-ai-query-echo" id="drawer-ai-query">"How do I win this deal?"</p>
@@ -1148,25 +1457,37 @@
         <div class="ag-attr-val">PostgreSQL, Next.js, AWS</div>
       </div>
 
-      <!-- Activity Timeline -->
+      <!-- Activity Timeline with AnimateIcons micro-actions -->
       <div style="font-weight: 600; font-size: 13px; color: var(--ag-ink);">Recent Timeline</div>
       <div class="ag-activity-feed">
         <div class="ag-activity-item">
-          <div class="ag-activity-icon">📞</div>
+          <div class="ag-activity-icon">
+            <span class="anim-icon icon-phone">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </span>
+          </div>
           <div class="ag-activity-content">
             <p>Call Intelligence: 28 min meeting recorded</p>
             <span>Oct 14, 2026 · 3 action items auto-extracted</span>
           </div>
         </div>
         <div class="ag-activity-item">
-          <div class="ag-activity-icon">✉️</div>
+          <div class="ag-activity-icon">
+            <span class="anim-icon icon-mail">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </span>
+          </div>
           <div class="ag-activity-content">
             <p>Proposal v2.4 delivered to procurement</p>
             <span>Oct 12, 2026 · Sent by Alex Rivera</span>
           </div>
         </div>
         <div class="ag-activity-item">
-          <div class="ag-activity-icon">✨</div>
+          <div class="ag-activity-icon">
+            <span class="anim-icon icon-sparkles-loop" style="color: var(--ag-ai-primary);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg>
+            </span>
+          </div>
           <div class="ag-activity-content">
             <p>Auto-enriched financials & headcount via Web Agent</p>
             <span>Oct 10, 2026 · Confidence score 96%</span>
@@ -1197,13 +1518,23 @@
       document.getElementById('drawer-arr').innerText = arr + ' / year';
       document.getElementById('drawer-owner').innerText = owner;
       document.getElementById('drawer-ai-score').innerText = score;
+
+      const stagePill = document.getElementById('drawer-stage').querySelector('.ag-status-pill');
+      stagePill.setAttribute('data-status', stage);
+      stagePill.innerText = stage === 'won' ? 'Closed Won' : (stage === 'disco' ? 'Discovery Call' : (stage === 'demo' ? 'Demo Scheduled' : 'Proposal'));
       
       const avatarEl = document.getElementById('drawer-avatar');
-      if (title.includes('Stripe')) avatarEl.innerText = '💳';
-      else if (title.includes('Ramp')) avatarEl.innerText = '⚡';
-      else if (title.includes('Harvey')) avatarEl.innerText = '⚖️';
-      else if (title.includes('Browserbase')) avatarEl.innerText = '🌐';
-      else avatarEl.innerText = '🌿';
+      if (title.includes('Stripe')) {
+        avatarEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="#635BFF"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C17.74.887 15.42.27 12.82.27 6.945.27 3.02 3.393 3.02 8.423c0 6.64 8.784 5.922 8.784 8.948 0 .979-.824 1.453-2.193 1.453-2.457 0-5.385-1.127-7.25-2.19l-.914 5.613c2.09 1.05 5.092 1.706 7.893 1.706 6.093 0 10.22-3.003 10.22-8.19 0-7.05-8.584-6.02-8.584-8.613z"/></svg>`;
+      } else if (title.includes('Ramp')) {
+        avatarEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>`;
+      } else if (title.includes('Harvey')) {
+        avatarEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>`;
+      } else if (title.includes('Browserbase')) {
+        avatarEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`;
+      } else {
+        avatarEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`;
+      }
 
       document.getElementById('record-drawer').classList.add('open');
       document.getElementById('drawer-overlay').classList.add('open');
