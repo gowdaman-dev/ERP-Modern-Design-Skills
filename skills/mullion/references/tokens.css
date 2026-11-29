@@ -1,0 +1,232 @@
+/* Mullion Design System Tokens & Global Stylesheet
+   Source Reference: DIXI Agency Mullion Dashboard Kit
+   Supports [data-theme="frost"] (light) and [data-theme="graphite"] (dark).
+   Accents: data-accent="lime|mint|amber|periwinkle"
+*/
+
+:root, [data-theme="frost"] {
+  color-scheme: light;
+  
+  /* Surfaces */
+  --m-surface-ground: #DADDE1;
+  --m-surface-ground-end: #CDD1D5;
+  --m-surface-stage: #E3E6E9;
+  --m-surface-stage-end: #DCDFE3;
+  --m-surface-panel: #EEF0F2;
+  --m-surface-panel-end: #E5E8EB;
+  --m-surface-card: #F8F9FA;
+  --m-surface-card-end: #EEF0F2;
+  --m-surface-raised: #FFFFFF;
+  --m-surface-raised-end: #F1F2F4;
+  --m-surface-well: #DEE1E5;
+  --m-surface-soft: #E8EAED;
+
+  /* Inks */
+  --m-ink: #131416;
+  --m-ink-2: #4A4F57;
+  --m-ink-3: #5E646C;
+  --m-on-accent: #131416;
+
+  /* Rims & Elevation */
+  --m-rim-highlight: #FFFFFF;
+  --m-rim-shade: rgba(19, 20, 22, 0.102);
+  --m-border-subtle: rgba(19, 20, 22, 0.078);
+  --m-border-strong: rgba(19, 20, 22, 0.161);
+  --m-focus-ring: var(--m-ink);
+  --m-overlay-scrim: rgba(19, 20, 22, 0.322);
+
+  /* Tactical Textures */
+  --m-pattern-hatch: rgba(19, 20, 22, 0.055);
+  --m-pattern-dot: rgba(19, 20, 22, 0.122);
+
+  /* Primary Button Bevels */
+  --m-button-primary-top: #3B3D42;
+  --m-button-primary-mid: #1A1B1E;
+  --m-button-primary-bottom: #111214;
+  --m-button-primary-hover-top: #4A4D53;
+  --m-button-primary-hover-bottom: #1F2124;
+  --m-button-primary-text: #FFFFFF;
+  --m-button-primary-edge: #0E0F10;
+  --m-button-primary-inner-top: rgba(0, 0, 0, 0.4);
+
+  /* Secondary Button Bevels */
+  --m-button-secondary-top: #FFFFFF;
+  --m-button-secondary-bottom: #F3F4F6;
+  --m-button-secondary-hover-top: #F8F9FA;
+  --m-button-secondary-hover-bottom: #ECEEF0;
+  --m-button-secondary-edge: rgba(19, 20, 22, 0.102);
+  --m-shadow-soft: rgba(19, 20, 22, 0.451);
+
+  /* Keycaps (<kbd>) */
+  --m-kbd-light-top: #FFFFFF;
+  --m-kbd-light-bottom: #F1F2F4;
+  --m-kbd-light-edge: #C3C8CD;
+  --m-kbd-light-hairline: rgba(19, 20, 22, 0.102);
+  --m-kbd-light-highlight: #FFFFFF;
+
+  /* Data Visualizations: Skyline 3D Extrusion */
+  --m-chart-bar-top: #FFFFFF;
+  --m-chart-bar-front: #DEE2E6;
+  --m-chart-bar-side-top: #D2D6DB;
+  --m-chart-bar-side-bottom: #B9BEC5;
+  --m-chart-bar-cap: rgba(230, 233, 236, 0.349);
+  --m-chart-bar-cap-solid: #E6E9EC;
+
+  /* Data Visualizations: Ridgelines */
+  --m-chart-ridge-top: #FFFFFF;
+  --m-chart-ridge-bottom: #E7EAED;
+
+  /* Data Visualizations: Halftone & Common */
+  --m-chart-axis: #C9CDD2;
+  --m-chart-muted: #5E646C;
+  --m-chart-tag: #F4F5F6;
+  --m-chart-dot-hollow: transparent;
+  --m-chart-dot-ring: var(--m-ink);
+  --m-white: #FFFFFF;
+
+  /* Signal & Alert */
+  --m-signal-ember: #E5482A;
+  --m-signal-ember-text: #A92C15;
+}
+
+[data-theme="graphite"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --m-surface-ground: #0E0F11;
+  --m-surface-ground-end: #0A0B0C;
+  --m-surface-stage: #141518;
+  --m-surface-stage-end: #111214;
+  --m-surface-panel: #1A1C1F;
+  --m-surface-panel-end: #16171A;
+  --m-surface-card: #202226;
+  --m-surface-card-end: #1B1D20;
+  --m-surface-raised: #2C2F34;
+  --m-surface-raised-end: #24262B;
+  --m-surface-well: #101113;
+  --m-surface-soft: #26292D;
+
+  /* Inks */
+  --m-ink: #F2F3F5;
+  --m-ink-2: #B9BEC6;
+  --m-ink-3: #8C929A;
+  --m-on-accent: #131416;
+
+  /* Rims & Elevation */
+  --m-rim-highlight: rgba(255, 255, 255, 0.141);
+  --m-rim-shade: rgba(0, 0, 0, 0.451);
+  --m-border-subtle: rgba(255, 255, 255, 0.078);
+  --m-border-strong: rgba(255, 255, 255, 0.161);
+  --m-focus-ring: var(--m-ink);
+  --m-overlay-scrim: rgba(0, 0, 0, 0.561);
+
+  /* Tactical Textures */
+  --m-pattern-hatch: rgba(242, 243, 245, 0.059);
+  --m-pattern-dot: rgba(242, 243, 245, 0.141);
+
+  /* Primary Button Bevels */
+  --m-button-primary-top: #3B3D42;
+  --m-button-primary-mid: #1A1B1E;
+  --m-button-primary-bottom: #111214;
+  --m-button-primary-hover-top: #4A4D53;
+  --m-button-primary-hover-bottom: #1F2124;
+  --m-button-primary-text: #FFFFFF;
+  --m-button-primary-edge: #0E0F10;
+  --m-button-primary-inner-top: rgba(0, 0, 0, 0.4);
+
+  /* Secondary Button Bevels */
+  --m-button-secondary-top: #2B2E33;
+  --m-button-secondary-bottom: #202226;
+  --m-button-secondary-hover-top: #34373E;
+  --m-button-secondary-hover-bottom: #26292E;
+  --m-button-secondary-edge: rgba(255, 255, 255, 0.1);
+  --m-shadow-soft: rgba(0, 0, 0, 0.5);
+
+  /* Keycaps (<kbd>) */
+  --m-kbd-light-top: #2C2F34;
+  --m-kbd-light-bottom: #1F2124;
+  --m-kbd-light-edge: #141517;
+  --m-kbd-light-hairline: rgba(255, 255, 255, 0.1);
+  --m-kbd-light-highlight: rgba(255, 255, 255, 0.15);
+
+  /* Data Visualizations: Skyline 3D Extrusion */
+  --m-chart-bar-top: #3D4046;
+  --m-chart-bar-front: #2A2D32;
+  --m-chart-bar-side-top: #24272B;
+  --m-chart-bar-side-bottom: #17191C;
+  --m-chart-bar-cap: rgba(255, 255, 255, 0.059);
+  --m-chart-bar-cap-solid: #22252A;
+
+  /* Data Visualizations: Ridgelines */
+  --m-chart-ridge-top: #34373C;
+  --m-chart-ridge-bottom: #1B1D21;
+
+  /* Data Visualizations: Halftone & Common */
+  --m-chart-axis: #3A3D43;
+  --m-chart-muted: #8C929A;
+  --m-chart-tag: #2C2F34;
+  --m-chart-dot-hollow: transparent;
+  --m-chart-dot-ring: var(--m-ink);
+  --m-white: #FFFFFF;
+
+  /* Signal & Alert */
+  --m-signal-ember: #FF5B3D;
+  --m-signal-ember-text: #FF664A;
+}
+
+/* 4 Signature Industrial Accents */
+:root, [data-accent="lime"] {
+  --m-accent: #D4F54A;
+  --m-accent-lime: #D4F54A;
+}
+[data-accent="mint"] {
+  --m-accent: #9BE8C8;
+  --m-accent-mint: #9BE8C8;
+}
+[data-accent="amber"] {
+  --m-accent: #FFC46B;
+  --m-accent-amber: #FFC46B;
+}
+[data-accent="periwinkle"] {
+  --m-accent: #B9C6FF;
+  --m-accent-periwinkle: #B9C6FF;
+}
+
+/* Radii & Typography */
+:root {
+  --m-radius-shell: 32px;
+  --m-radius-card: 28px;
+  --m-radius-row: 20px;
+  --m-radius-control: 14px;
+  --m-radius-tile: 12px;
+  --m-radius-segment: 10px;
+  --m-radius-tag: 8px;
+  --m-radius-keycap: 6px;
+  --m-radius-pill: 999px;
+
+  --m-font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --m-font-mono: 'Geist Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* SVG Chart Utility Bindings (mc-*) */
+.mc-f-button-primary-mid { fill: var(--m-button-primary-mid); }
+.mc-f-button-primary-text { fill: var(--m-button-primary-text); }
+.mc-f-chart-bar-cap-solid { fill: var(--m-chart-bar-cap-solid); }
+.mc-f-chart-dot-hollow { fill: var(--m-chart-dot-hollow); }
+.mc-f-chart-dot-ring { fill: var(--m-chart-dot-ring); }
+.mc-f-chart-tag { fill: var(--m-chart-tag); }
+.mc-f-ink { fill: var(--m-ink); }
+.mc-f-ink-2 { fill: var(--m-ink-2); }
+.mc-f-ink-3 { fill: var(--m-ink-3); }
+.mc-f-signal-ember { fill: var(--m-signal-ember); }
+.mc-f-white { fill: var(--m-white); }
+.mc-s-chart-dot-ring { stroke: var(--m-chart-dot-ring); }
+.mc-s-ink { stroke: var(--m-ink); }
+.mc-stop-chart-bar-front { stop-color: var(--m-chart-bar-front); }
+.mc-stop-chart-bar-side-bottom { stop-color: var(--m-chart-bar-side-bottom); }
+.mc-stop-chart-bar-side-top { stop-color: var(--m-chart-bar-side-top); }
+.mc-stop-chart-bar-top { stop-color: var(--m-chart-bar-top); }
+.mc-stop-chart-ridge-bottom { stop-color: var(--m-chart-ridge-bottom); }
+.mc-stop-chart-ridge-top { stop-color: var(--m-chart-ridge-top); }
+.mc-stop-surface-panel { stop-color: var(--m-surface-panel); }
+.mc-stop-surface-raised { stop-color: var(--m-surface-raised); }

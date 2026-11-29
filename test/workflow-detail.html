@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow detail · Mullion dashboard kit · Live preview</title>
+<meta name="robots" content="noindex">
+<!-- Live preview of the Mullion dashboard kit by DIXI. Using this code needs a licence: https://www.dixi.agency/kit -->
+
+<link rel="stylesheet" href="../skills/mullion/references/mullion.css">
+<script src="../skills/mullion/references/mullion.js" defer></script>
+</head>
+<body>
+<div class="m-root" data-theme="frost">
+  <div class="s-workflow-detail">
+    <div class="s-workflow-detail__body">
+      <nav class="m-rail" aria-label="Sections">
+        <div class="m-rail__container">
+          <div class="m-rail__logo-link">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" class="m-icon m-rail__logo" aria-hidden="true" focusable="false"><path d="M8.30769 2.76904H15.6923C18.7511 2.76904 21.2308 5.2487 21.2308 8.3075V15.6921C21.2308 18.7509 18.7511 21.2306 15.6923 21.2306H8.30769C5.24888 21.2306 2.76923 18.7509 2.76923 15.6921V8.3075C2.76923 5.2487 5.24888 2.76904 8.30769 2.76904Z" stroke-width="1.66154" stroke="currentColor"></path><path d="M12 2.76904V21.2306" stroke-width="1.66154" stroke="currentColor"></path><path d="M2.76923 11.0771H12" stroke-width="1.66154" stroke="currentColor"></path><path d="M16.6154 9.50765C17.533 9.50765 18.2769 8.76375 18.2769 7.84611C18.2769 6.92847 17.533 6.18457 16.6154 6.18457C15.6977 6.18457 14.9538 6.92847 14.9538 7.84611C14.9538 8.76375 15.6977 9.50765 16.6154 9.50765Z" style="fill:var(--m-accent)"></path></svg>
+          </div>
+          <div class="m-rail__container-margin">
+            <div class="m-rail__container-2">
+            </div>
+          </div>
+          <a href="/kit/live/overview" class="m-rail-item m-rail__rail-item" aria-label="Overview" title="Overview"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-item__icon" aria-hidden="true" focusable="false"><path d="M5.00001 3.3335H7.50001C8.42048 3.3335 9.16668 4.07969 9.16668 5.00016V7.50016C9.16668 8.42064 8.42048 9.16683 7.50001 9.16683H5.00001C4.07954 9.16683 3.33334 8.42064 3.33334 7.50016V5.00016C3.33334 4.07969 4.07954 3.3335 5.00001 3.3335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M12.1667 3.3335H15.3333C16.0697 3.3335 16.6667 3.93045 16.6667 4.66683V5.3335C16.6667 6.06988 16.0697 6.66683 15.3333 6.66683H12.1667C11.4303 6.66683 10.8333 6.06988 10.8333 5.3335V4.66683C10.8333 3.93045 11.4303 3.3335 12.1667 3.3335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M12.5 8.3335H15C15.9205 8.3335 16.6667 9.07969 16.6667 10.0002V15.0002C16.6667 15.9206 15.9205 16.6668 15 16.6668H12.5C11.5795 16.6668 10.8333 15.9206 10.8333 15.0002V10.0002C10.8333 9.07969 11.5795 8.3335 12.5 8.3335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M5.00001 10.8335H7.50001C8.42048 10.8335 9.16668 11.5797 9.16668 12.5002V15.0002C9.16668 15.9206 8.42048 16.6668 7.50001 16.6668H5.00001C4.07954 16.6668 3.33334 15.9206 3.33334 15.0002V12.5002C3.33334 11.5797 4.07954 10.8335 5.00001 10.8335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-rail-item__indicator" aria-hidden="true"></span></a>
+          <a href="/kit/live/workflows" class="m-rail-item m-rail__rail-item-2" aria-label="Workflows" title="Workflows" aria-current="page"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-item__icon" aria-hidden="true" focusable="false"><path d="M7.08332 4.99984C7.08332 6.15043 6.15058 7.08317 4.99999 7.08317C3.8494 7.08317 2.91666 6.15043 2.91666 4.99984C2.91666 3.84924 3.8494 2.9165 4.99999 2.9165C6.15058 2.9165 7.08332 3.84924 7.08332 4.99984Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M17.0833 14.9998C17.0833 16.1504 16.1506 17.0832 15 17.0832C13.8494 17.0832 12.9167 16.1504 12.9167 14.9998C12.9167 13.8492 13.8494 12.9165 15 12.9165C16.1506 12.9165 17.0833 13.8492 17.0833 14.9998Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M7.08334 5H11.6667C12.5507 5 13.3986 5.35119 14.0237 5.97631C14.6488 6.60143 15 7.44928 15 8.33333V12.9167" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M5 7.0835V11.6668C5 12.5509 5.35119 13.3987 5.97631 14.0239C6.60143 14.649 7.44928 15.0002 8.33333 15.0002H12.9167" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-rail-item__indicator" aria-hidden="true"></span></a>
+          <a href="/kit/live/approvals" class="m-rail-item m-rail__rail-item-3" aria-label="Approvals" title="Approvals"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-item__icon" aria-hidden="true" focusable="false"><path d="M10 2.5L15.8334 5V9.16667C15.8334 12.9167 13.3334 15.8333 10 17.5C6.66669 15.8333 4.16669 12.9167 4.16669 9.16667V5L10 2.5Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M7.5 10.0002L9.16667 11.6668L12.5 8.3335" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-rail-item__badge"></span><span class="m-rail-item__indicator" aria-hidden="true"></span></a>
+          <a href="/kit/live/run-history" class="m-rail-item m-rail__rail-item-4" aria-label="Run history" title="Run history"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-item__icon" aria-hidden="true" focusable="false"><path d="M3.33332 9.99995C3.33079 11.5399 3.86148 13.0333 4.83522 14.2263C5.80897 15.4194 7.16572 16.2385 8.67497 16.5446C10.1842 16.8507 11.7529 16.6248 13.1145 15.9053C14.4761 15.1859 15.5466 14.0173 16.1442 12.598C16.7418 11.1787 16.8296 9.59625 16.3927 8.11954C15.9558 6.64284 15.0212 5.36294 13.7475 4.49726C12.4739 3.63159 10.9398 3.23355 9.40599 3.37076C7.87214 3.50797 6.43309 4.17197 5.33332 5.24995" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M3.33331 3.3335V6.66683H6.66665" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10 6.6665V9.99984L12.5 11.6665" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-rail-item__indicator" aria-hidden="true"></span></a>
+          <a href="/kit/live/folder" class="m-rail-item m-rail__rail-item-5" aria-label="Files" title="Files"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-item__icon" aria-hidden="true" focusable="false"><path d="M2.5 6.25016C2.5 5.80814 2.67559 5.38421 2.98816 5.07165C3.30072 4.75909 3.72464 4.5835 4.16667 4.5835H7.16667L8.83333 6.25016H15.8333C16.2754 6.25016 16.6993 6.42576 17.0118 6.73832C17.3244 7.05088 17.5 7.4748 17.5 7.91683V14.1668C17.5 14.6089 17.3244 15.0328 17.0118 15.3453C16.6993 15.6579 16.2754 15.8335 15.8333 15.8335H4.16667C3.72464 15.8335 3.30072 15.6579 2.98816 15.3453C2.67559 15.0328 2.5 14.6089 2.5 14.1668V6.25016Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-rail-item__indicator" aria-hidden="true"></span></a>
+          <a href="/kit/live/integrations" class="m-rail-item m-rail__rail-item-6" aria-label="Integrations" title="Integrations"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-item__icon" aria-hidden="true" focusable="false"><path d="M7.5 2.5V6.66667" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M12.5 2.5V6.66667" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M5.83331 6.6665H14.1666V9.1665C14.1666 10.2716 13.7277 11.3314 12.9463 12.1128C12.1649 12.8942 11.105 13.3332 9.99998 13.3332C8.89491 13.3332 7.8351 12.8942 7.0537 12.1128C6.2723 11.3314 5.83331 10.2716 5.83331 9.1665V6.6665Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10 13.3335V17.5002" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-rail-item__indicator" aria-hidden="true"></span></a>
+          <a href="/kit/live/mullion-ai" class="m-rail-item m-rail__rail-item-7" aria-label="Mullion AI" title="Mullion AI"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-item__icon" aria-hidden="true" focusable="false"><path d="M9.99996 2.5L11.5 6.83333L15.8333 8.33333L11.5 9.83333L9.99996 14.1667L8.49996 9.83333L4.16663 8.33333L8.49996 6.83333L9.99996 2.5Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M15.4167 13.75L16 15.25L17.5 15.8333L16 16.4167L15.4167 17.9167L14.8334 16.4167L13.3334 15.8333L14.8334 15.25L15.4167 13.75Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-rail-item__indicator" aria-hidden="true"></span></a>
+        </div>
+        <div class="m-rail-status m-rail__rail-status">
+          <div class="m-rail-status__last-24h" role="img" aria-label="Runs in the last 24 hours">
+            <span class="m-rail-status__24h">24h</span>
+            <span class="m-rail-status__mini-chart"><span class="m-rail-status__hour-00"></span><span class="m-rail-status__hour-01"></span><span class="m-rail-status__hour-02"></span><span class="m-rail-status__hour-03"></span><span class="m-rail-status__hour-04"></span><span class="m-rail-status__hour-05"></span><span class="m-rail-status__hour-06"></span><span class="m-rail-status__hour-07"></span><span class="m-rail-status__hour-08"></span><span class="m-rail-status__hour-09"></span><span class="m-rail-status__hour-10"></span><span class="m-rail-status__hour-11"></span><span class="m-rail-status__hour-12"></span><span class="m-rail-status__hour-13"></span><span class="m-rail-status__hour-14"></span><span class="m-rail-status__hour-15"></span><span class="m-rail-status__hour-16"></span><span class="m-rail-status__hour-17"></span><span class="m-rail-status__hour-18"></span><span class="m-rail-status__hour-19"></span><span class="m-rail-status__hour-20"></span><span class="m-rail-status__hour-21"></span><span class="m-rail-status__hour-22"></span><span class="m-rail-status__hour-23"></span></span>
+          </div>
+          <div class="m-rail-status__workspace-label">
+            <span class="m-rail-status__workspace-label-text">Fieldnote · ops console</span>
+          </div>
+        </div>
+        <a href="/kit/live/settings" class="m-rail-button m-rail__rail-button" aria-label="Settings" title="Settings"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-rail-button__icon" aria-hidden="true" focusable="false"><path d="M3.33333 5.8335H10.8333" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M15.8333 5.8335H16.6667" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M15.4167 5.83333C15.4167 6.98393 14.4839 7.91667 13.3333 7.91667C12.1827 7.91667 11.25 6.98393 11.25 5.83333C11.25 4.68274 12.1827 3.75 13.3333 3.75C14.4839 3.75 15.4167 4.68274 15.4167 5.83333Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M3.33333 14.1665H5.83333" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10.8333 14.1665H16.6667" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10.4167 14.1668C10.4167 15.3174 9.48393 16.2502 8.33333 16.2502C7.18274 16.2502 6.25 15.3174 6.25 14.1668C6.25 13.0162 7.18274 12.0835 8.33333 12.0835C9.48393 12.0835 10.4167 13.0162 10.4167 14.1668Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></a>
+      </nav>
+      <nav class="m-sidebar" aria-label="Workspace">
+        <button type="button" class="m-workspace-switcher m-sidebar__workspace-switcher" aria-haspopup="menu"><span class="m-workspace-switcher__tile"><span class="m-workspace-switcher__initial">F</span></span><span class="m-workspace-switcher__text"><span class="m-workspace-switcher__name-wrap"><span class="m-workspace-switcher__name">Fieldnote</span></span><span class="m-workspace-switcher__meta-wrap"><span class="m-workspace-switcher__meta">Ops workspace</span></span></span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-workspace-switcher__icon" aria-hidden="true" focusable="false"><path d="M6.66666 7.49984L9.99999 4.1665L13.3333 7.49984" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M6.66666 12.5L9.99999 15.8333L13.3333 12.5" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></button>
+        <label class="m-search-field m-sidebar__search-field"><span class="m-search-field__icon-slot"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-search-field__icon" aria-hidden="true" focusable="false"><path d="M14.5833 9.16667C14.5833 12.1582 12.1582 14.5833 9.16667 14.5833C6.17512 14.5833 3.75 12.1582 3.75 9.16667C3.75 6.17512 6.17512 3.75 9.16667 3.75C12.1582 3.75 14.5833 6.17512 14.5833 9.16667Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M16.6667 16.6668L13.0833 13.0835" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-search-field__input"><input class="m-search-field__control" type="search" placeholder="Search" aria-label="Search"/></span><kbd class="m-kbd m-search-field__shortcut" data-tone="light"><span class="m-kbd__key">⌘K</span></kbd></label>
+        <div class="m-sidebar__container">
+          <div class="m-sidebar__text">
+            <p class="m-sidebar__text-workspace">Workspace</p>
+          </div>
+          <a class="m-nav-item m-sidebar__nav-item" data-size="l" href="/kit/live/overview"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M5.00001 3.3335H7.50001C8.42048 3.3335 9.16668 4.07969 9.16668 5.00016V7.50016C9.16668 8.42064 8.42048 9.16683 7.50001 9.16683H5.00001C4.07954 9.16683 3.33334 8.42064 3.33334 7.50016V5.00016C3.33334 4.07969 4.07954 3.3335 5.00001 3.3335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M12.1667 3.3335H15.3333C16.0697 3.3335 16.6667 3.93045 16.6667 4.66683V5.3335C16.6667 6.06988 16.0697 6.66683 15.3333 6.66683H12.1667C11.4303 6.66683 10.8333 6.06988 10.8333 5.3335V4.66683C10.8333 3.93045 11.4303 3.3335 12.1667 3.3335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M12.5 8.3335H15C15.9205 8.3335 16.6667 9.07969 16.6667 10.0002V15.0002C16.6667 15.9206 15.9205 16.6668 15 16.6668H12.5C11.5795 16.6668 10.8333 15.9206 10.8333 15.0002V10.0002C10.8333 9.07969 11.5795 8.3335 12.5 8.3335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M5.00001 10.8335H7.50001C8.42048 10.8335 9.16668 11.5797 9.16668 12.5002V15.0002C9.16668 15.9206 8.42048 16.6668 7.50001 16.6668H5.00001C4.07954 16.6668 3.33334 15.9206 3.33334 15.0002V12.5002C3.33334 11.5797 4.07954 10.8335 5.00001 10.8335Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Overview</span></a>
+          <a class="m-nav-item m-sidebar__nav-item-2" data-size="l" aria-current="page" href="/kit/live/workflows"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M7.08332 4.99984C7.08332 6.15043 6.15058 7.08317 4.99999 7.08317C3.8494 7.08317 2.91666 6.15043 2.91666 4.99984C2.91666 3.84924 3.8494 2.9165 4.99999 2.9165C6.15058 2.9165 7.08332 3.84924 7.08332 4.99984Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M17.0833 14.9998C17.0833 16.1504 16.1506 17.0832 15 17.0832C13.8494 17.0832 12.9167 16.1504 12.9167 14.9998C12.9167 13.8492 13.8494 12.9165 15 12.9165C16.1506 12.9165 17.0833 13.8492 17.0833 14.9998Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M7.08334 5H11.6667C12.5507 5 13.3986 5.35119 14.0237 5.97631C14.6488 6.60143 15 7.44928 15 8.33333V12.9167" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M5 7.0835V11.6668C5 12.5509 5.35119 13.3987 5.97631 14.0239C6.60143 14.649 7.44928 15.0002 8.33333 15.0002H12.9167" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Workflows</span><span class="m-nav-item__count">24</span></a>
+          <a class="m-nav-item m-sidebar__nav-item-3" data-size="l" href="/kit/live/approvals"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M10 2.5L15.8334 5V9.16667C15.8334 12.9167 13.3334 15.8333 10 17.5C6.66669 15.8333 4.16669 12.9167 4.16669 9.16667V5L10 2.5Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M7.5 10.0002L9.16667 11.6668L12.5 8.3335" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Approvals</span><span class="m-nav-item__badge"><span class="m-nav-item__badge-text">3</span></span></a>
+          <a class="m-nav-item m-sidebar__nav-item-4" data-size="l" href="/kit/live/run-history"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M3.33332 9.99995C3.33079 11.5399 3.86148 13.0333 4.83522 14.2263C5.80897 15.4194 7.16572 16.2385 8.67497 16.5446C10.1842 16.8507 11.7529 16.6248 13.1145 15.9053C14.4761 15.1859 15.5466 14.0173 16.1442 12.598C16.7418 11.1787 16.8296 9.59625 16.3927 8.11954C15.9558 6.64284 15.0212 5.36294 13.7475 4.49726C12.4739 3.63159 10.9398 3.23355 9.40599 3.37076C7.87214 3.50797 6.43309 4.17197 5.33332 5.24995" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M3.33331 3.3335V6.66683H6.66665" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10 6.6665V9.99984L12.5 11.6665" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Run history</span></a>
+        </div>
+        <div class="m-sidebar__container-margin">
+          <div class="m-sidebar__container-2">
+          </div>
+        </div>
+        <div class="m-sidebar__container-3">
+          <div class="m-sidebar__text-2">
+            <p class="m-sidebar__text-live">Live</p>
+          </div>
+          <a class="m-nav-item m-sidebar__nav-item-5" data-size="l" href="/kit/live/run-history"><span class="m-nav-item__leading"><span class="m-nav-item__icon m-nav-dot" data-dot="live" aria-hidden="true"></span></span><span class="m-nav-item__label">Running</span><span class="m-nav-item__count">12</span></a>
+          <a class="m-nav-item m-sidebar__nav-item-6" data-size="l" href="/kit/live/live-queue"><span class="m-nav-item__leading"><span class="m-nav-item__icon m-nav-dot" data-dot="queued" aria-hidden="true"></span></span><span class="m-nav-item__label">Queued</span><span class="m-nav-item__count">41</span></a>
+          <a class="m-nav-item m-sidebar__nav-item-7" data-size="l" href="/kit/live/run-history"><span class="m-nav-item__leading"><span class="m-nav-item__icon m-nav-dot" data-dot="failed" aria-hidden="true"></span></span><span class="m-nav-item__label">Failed today</span><span class="m-nav-item__count">2</span></a>
+        </div>
+        <div class="m-sidebar__container-margin-2">
+          <div class="m-sidebar__container-4">
+          </div>
+        </div>
+        <div class="m-sidebar__container-5">
+          <div class="m-sidebar__container-6">
+            <div class="m-sidebar__text-3">
+              <p class="m-sidebar__text-folders">Folders</p>
+            </div>
+            <button type="button" class="m-icon-button m-sidebar__icon-button" data-variant="ghost" data-size="s" aria-label="New folder" title="New folder"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-icon-button__icon" aria-hidden="true" focusable="false"><path d="M10 4.1665V15.8332" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M4.16669 10H15.8334" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></button>
+          </div>
+          <div class="m-sidebar__container-7">
+            <a class="m-nav-item m-sidebar__nav-item-8" data-size="s" href="/kit/live/folder"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M2.5 7.5V5.41667C2.5 4.97464 2.67559 4.55072 2.98816 4.23816C3.30072 3.92559 3.72464 3.75 4.16667 3.75H7.16667L8.83333 5.41667H14.1667C14.6087 5.41667 15.0326 5.59226 15.3452 5.90482C15.6577 6.21738 15.8333 6.64131 15.8333 7.08333V7.5" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M2.83331 15.8333L4.74998 8.91667C4.82306 8.65255 4.98091 8.41976 5.19923 8.25414C5.41756 8.08851 5.68427 7.99922 5.95831 8.00001H17.0416C17.1701 8.00037 17.2967 8.03042 17.4116 8.08781C17.5265 8.1452 17.6266 8.22837 17.704 8.33083C17.7815 8.43329 17.8342 8.55226 17.8581 8.67846C17.8819 8.80466 17.8763 8.93467 17.8416 9.05834L16 14.9167C15.9269 15.1808 15.7691 15.4136 15.5507 15.5792C15.3324 15.7448 15.0657 15.8341 14.7916 15.8333H2.83331Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Finance</span><span class="m-nav-item__count">13</span></a>
+            <div class="m-sidebar__container-margin-3">
+              <div class="m-sidebar__container-8">
+                <a class="m-nav-item m-sidebar__nav-item-9" data-size="s" href="/kit/live/folder"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M2.5 6.25016C2.5 5.80814 2.67559 5.38421 2.98816 5.07165C3.30072 4.75909 3.72464 4.5835 4.16667 4.5835H7.16667L8.83333 6.25016H15.8333C16.2754 6.25016 16.6993 6.42576 17.0118 6.73832C17.3244 7.05088 17.5 7.4748 17.5 7.91683V14.1668C17.5 14.6089 17.3244 15.0328 17.0118 15.3453C16.6993 15.6579 16.2754 15.8335 15.8333 15.8335H4.16667C3.72464 15.8335 3.30072 15.6579 2.98816 15.3453C2.67559 15.0328 2.5 14.6089 2.5 14.1668V6.25016Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Month-end close</span><span class="m-nav-item__count">6</span></a>
+                <a class="m-nav-item m-sidebar__nav-item-10" data-size="s" href="/kit/live/folder"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M2.5 6.25016C2.5 5.80814 2.67559 5.38421 2.98816 5.07165C3.30072 4.75909 3.72464 4.5835 4.16667 4.5835H7.16667L8.83333 6.25016H15.8333C16.2754 6.25016 16.6993 6.42576 17.0118 6.73832C17.3244 7.05088 17.5 7.4748 17.5 7.91683V14.1668C17.5 14.6089 17.3244 15.0328 17.0118 15.3453C16.6993 15.6579 16.2754 15.8335 15.8333 15.8335H4.16667C3.72464 15.8335 3.30072 15.6579 2.98816 15.3453C2.67559 15.0328 2.5 14.6089 2.5 14.1668V6.25016Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Invoice recon</span><span class="m-nav-item__alert-dot" aria-label="Needs attention" role="img"></span><span class="m-nav-item__count">4</span></a>
+                <a class="m-nav-item m-sidebar__nav-item-11" data-size="s" href="/kit/live/folder"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M2.5 6.25016C2.5 5.80814 2.67559 5.38421 2.98816 5.07165C3.30072 4.75909 3.72464 4.5835 4.16667 4.5835H7.16667L8.83333 6.25016H15.8333C16.2754 6.25016 16.6993 6.42576 17.0118 6.73832C17.3244 7.05088 17.5 7.4748 17.5 7.91683V14.1668C17.5 14.6089 17.3244 15.0328 17.0118 15.3453C16.6993 15.6579 16.2754 15.8335 15.8333 15.8335H4.16667C3.72464 15.8335 3.30072 15.6579 2.98816 15.3453C2.67559 15.0328 2.5 14.6089 2.5 14.1668V6.25016Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">Vendors</span><span class="m-nav-item__count">3</span></a>
+              </div>
+            </div>
+            <a class="m-nav-item m-sidebar__nav-item-12" data-size="s" href="/kit/live/folder"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M2.5 6.25016C2.5 5.80814 2.67559 5.38421 2.98816 5.07165C3.30072 4.75909 3.72464 4.5835 4.16667 4.5835H7.16667L8.83333 6.25016H15.8333C16.2754 6.25016 16.6993 6.42576 17.0118 6.73832C17.3244 7.05088 17.5 7.4748 17.5 7.91683V14.1668C17.5 14.6089 17.3244 15.0328 17.0118 15.3453C16.6993 15.6579 16.2754 15.8335 15.8333 15.8335H4.16667C3.72464 15.8335 3.30072 15.6579 2.98816 15.3453C2.67559 15.0328 2.5 14.6089 2.5 14.1668V6.25016Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">People ops</span><span class="m-nav-item__count">5</span></a>
+            <a class="m-nav-item m-sidebar__nav-item-13" data-size="s" href="/kit/live/folder"><span class="m-nav-item__leading"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-nav-item__icon" aria-hidden="true" focusable="false"><path d="M2.5 6.25016C2.5 5.80814 2.67559 5.38421 2.98816 5.07165C3.30072 4.75909 3.72464 4.5835 4.16667 4.5835H7.16667L8.83333 6.25016H15.8333C16.2754 6.25016 16.6993 6.42576 17.0118 6.73832C17.3244 7.05088 17.5 7.4748 17.5 7.91683V14.1668C17.5 14.6089 17.3244 15.0328 17.0118 15.3453C16.6993 15.6579 16.2754 15.8335 15.8333 15.8335H4.16667C3.72464 15.8335 3.30072 15.6579 2.98816 15.3453C2.67559 15.0328 2.5 14.6089 2.5 14.1668V6.25016Z" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span><span class="m-nav-item__label">IT &amp; access</span><span class="m-nav-item__count">6</span></a>
+          </div>
+        </div>
+        <div class="m-sidebar__container-align">
+          <div class="m-user-card m-sidebar__user-card">
+            <span class="m-user-card__avatar" aria-hidden="true"><span class="m-user-card__initials">DK</span></span>
+            <span class="m-user-card__text"><span class="m-user-card__name-wrap"><span class="m-user-card__name">Dana Kim</span></span><span class="m-user-card__role-wrap"><span class="m-user-card__role">Ops lead</span></span></span>
+            <button type="button" class="m-icon-button m-user-card__menu-button" data-variant="ghost" data-size="s" aria-label="Account menu" title="Account menu"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-icon-button__icon" aria-hidden="true" focusable="false"><path d="M6.66666 7.49984L9.99999 4.1665L13.3333 7.49984" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M6.66666 12.5L9.99999 15.8333L13.3333 12.5" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></button>
+          </div>
+        </div>
+      </nav>
+      <main class="s-workflow-detail__main-content">
+        <div class="s-workflow-detail__header">
+          <div class="m-page-title s-workflow-detail__page-title">
+            <div class="m-page-title__eyebrow-wrap">
+              <p class="m-page-title__eyebrow">Fieldnote / Workflows / Invoice reconciliation</p>
+            </div>
+            <div class="m-page-title__title-wrap">
+              <h1 class="m-page-title__title">Invoice reconciliation</h1>
+            </div>
+            <div class="m-page-title__subtitle-wrap">
+              <p class="m-page-title__subtitle">stripe → netsuite · weekdays at 09:40 · owner Dana Kim</p>
+            </div>
+          </div>
+          <div class="s-workflow-detail__container">
+            <label class="m-toggle s-workflow-detail__toggle" data-checked="true"><input type="checkbox" role="switch" class="m-visually-hidden" checked=""/><span class="m-toggle__track"><span class="m-toggle__knob"></span></span><span class="m-toggle__label">Active</span></label>
+            <button type="button" class="m-button s-workflow-detail__button" data-variant="secondary" data-size="l"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__leading-icon" aria-hidden="true" focusable="false"><path d="M4.16669 4.16667C4.1666 3.87342 4.24389 3.58533 4.39076 3.3315C4.53762 3.07767 4.74886 2.86708 5.00315 2.721C5.25743 2.57492 5.54576 2.49853 5.83901 2.49952C6.13227 2.50052 6.42007 2.57887 6.67335 2.72667L16.6709 8.55834C16.9232 8.70474 17.1326 8.91479 17.2783 9.16751C17.424 9.42023 17.5008 9.70675 17.501 9.99845C17.5013 10.2902 17.425 10.5768 17.2797 10.8298C17.1345 11.0828 16.9254 11.2932 16.6734 11.44L6.67335 17.2733C6.42007 17.4211 6.13227 17.4995 5.83901 17.5005C5.54576 17.5015 5.25743 17.4251 5.00315 17.279C4.74886 17.1329 4.53762 16.9223 4.39076 16.6685C4.24389 16.4147 4.1666 16.1266 4.16669 15.8333V4.16667Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__spinner" aria-hidden="true" focusable="false"><path d="M17.5 10C17.5 11.4834 17.0601 12.9334 16.236 14.1668C15.4119 15.4001 14.2406 16.3614 12.8701 16.9291C11.4997 17.4968 9.99168 17.6453 8.53682 17.3559C7.08196 17.0665 5.74559 16.3522 4.6967 15.3033C3.64781 14.2544 2.9335 12.918 2.64411 11.4632C2.35472 10.0083 2.50325 8.50032 3.0709 7.12987C3.63856 5.75943 4.59985 4.58809 5.83322 3.76398C7.06659 2.93987 8.51664 2.5 10 2.5V3.7C8.75398 3.7 7.53594 4.06949 6.49991 4.76174C5.46388 5.45399 4.65639 6.43792 4.17956 7.58909C3.70273 8.74027 3.57797 10.007 3.82105 11.2291C4.06414 12.4511 4.66416 13.5737 5.54523 14.4548C6.4263 15.3358 7.54885 15.9359 8.77093 16.1789C9.99301 16.422 11.2597 16.2973 12.4109 15.8204C13.5621 15.3436 14.546 14.5361 15.2383 13.5001C15.9305 12.4641 16.3 11.246 16.3 10H17.5Z" fill="currentColor"></path></svg><span class="m-button__label">Run now</span></button>
+            <button type="button" class="m-button s-workflow-detail__button-2" data-variant="primary" data-size="l"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__leading-icon" aria-hidden="true" focusable="false"><path d="M17.645 5.67682C18.0856 5.23634 18.3332 4.63888 18.3333 4.01587C18.3333 3.39285 18.0859 2.79533 17.6454 2.35474C17.205 1.91415 16.6075 1.66658 15.9845 1.6665C15.3615 1.66643 14.764 1.91384 14.3234 2.35432L3.20169 13.4785C3.00821 13.6714 2.86512 13.9089 2.78503 14.1702L1.68419 17.7968C1.66266 17.8689 1.66103 17.9454 1.67949 18.0184C1.69794 18.0913 1.73579 18.1578 1.78902 18.211C1.84225 18.2641 1.90888 18.3019 1.98183 18.3202C2.05477 18.3386 2.13133 18.3368 2.20336 18.3152L5.83086 17.2152C6.09183 17.1358 6.32934 16.9936 6.52253 16.801L17.645 5.67682Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M12.5 4.1665L15.8333 7.49984" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__spinner" aria-hidden="true" focusable="false"><path d="M17.5 10C17.5 11.4834 17.0601 12.9334 16.236 14.1668C15.4119 15.4001 14.2406 16.3614 12.8701 16.9291C11.4997 17.4968 9.99168 17.6453 8.53682 17.3559C7.08196 17.0665 5.74559 16.3522 4.6967 15.3033C3.64781 14.2544 2.9335 12.918 2.64411 11.4632C2.35472 10.0083 2.50325 8.50032 3.0709 7.12987C3.63856 5.75943 4.59985 4.58809 5.83322 3.76398C7.06659 2.93987 8.51664 2.5 10 2.5V3.7C8.75398 3.7 7.53594 4.06949 6.49991 4.76174C5.46388 5.45399 4.65639 6.43792 4.17956 7.58909C3.70273 8.74027 3.57797 10.007 3.82105 11.2291C4.06414 12.4511 4.66416 13.5737 5.54523 14.4548C6.4263 15.3358 7.54885 15.9359 8.77093 16.1789C9.99301 16.422 11.2597 16.2973 12.4109 15.8204C13.5621 15.3436 14.546 14.5361 15.2383 13.5001C15.9305 12.4641 16.3 11.246 16.3 10H17.5Z" fill="currentColor"></path></svg><span class="m-button__label">Edit</span></button>
+          </div>
+        </div>
+        <div class="m-insight-bar s-workflow-detail__insight-bar" role="status">
+          <span class="m-insight-bar__icon-tile" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-insight-bar__icon" aria-hidden="true" focusable="false"><path d="M10 2.5L11.5 6.83333L15.8334 8.33333L11.5 9.83333L10 14.1667L8.50002 9.83333L4.16669 8.33333L8.50002 6.83333L10 2.5Z" style="fill:var(--m-accent)"></path><path d="M15.4166 13.75L16 15.25L17.5 15.8333L16 16.4167L15.4166 17.9167L14.8333 16.4167L13.3333 15.8333L14.8333 15.25L15.4166 13.75Z" style="fill:var(--m-accent)"></path></svg></span>
+          <div class="m-insight-bar__message-wrap">
+            <p class="m-insight-bar__message">Invoice recon is 3.1× slower since 09:40. 41 runs are queued behind Stripe webhook retries.</p>
+          </div>
+          <div class="m-insight-bar__actions">
+            <button type="button" class="m-button" data-variant="primary" data-size="m"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__leading-icon" aria-hidden="true" focusable="false"><path d="M7.5 5V15" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M12.5 5V15" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__spinner" aria-hidden="true" focusable="false"><path d="M17.5 10C17.5 11.4834 17.0601 12.9334 16.236 14.1668C15.4119 15.4001 14.2406 16.3614 12.8701 16.9291C11.4997 17.4968 9.99168 17.6453 8.53682 17.3559C7.08196 17.0665 5.74559 16.3522 4.6967 15.3033C3.64781 14.2544 2.9335 12.918 2.64411 11.4632C2.35472 10.0083 2.50325 8.50032 3.0709 7.12987C3.63856 5.75943 4.59985 4.58809 5.83322 3.76398C7.06659 2.93987 8.51664 2.5 10 2.5V3.7C8.75398 3.7 7.53594 4.06949 6.49991 4.76174C5.46388 5.45399 4.65639 6.43792 4.17956 7.58909C3.70273 8.74027 3.57797 10.007 3.82105 11.2291C4.06414 12.4511 4.66416 13.5737 5.54523 14.4548C6.4263 15.3358 7.54885 15.9359 8.77093 16.1789C9.99301 16.422 11.2597 16.2973 12.4109 15.8204C13.5621 15.3436 14.546 14.5361 15.2383 13.5001C15.9305 12.4641 16.3 11.246 16.3 10H17.5Z" fill="currentColor"></path></svg><span class="m-button__label">Pause retries · 15 min</span></button>
+            <a class="m-link-button" data-variant="pearl" href="#"><span class="m-link-button__label">Trace</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-link-button__icon" aria-hidden="true" focusable="false"><path d="M4.16669 10H15.8334" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10.8333 5L15.8333 10L10.8333 15" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-link-button__icon-well"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-link-button__icon-well-icon" aria-hidden="true" focusable="false"><path d="M4.16669 10H15.8334" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10.8333 5L15.8333 10L10.8333 15" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span></a>
+          </div>
+        </div>
+        <div class="s-workflow-detail__columns">
+          <div class="s-workflow-detail__main-column">
+            <div class="s-workflow-detail__section">
+              <div class="s-workflow-detail__card-header">
+                <div class="s-workflow-detail__heading">
+                  <h2 class="s-workflow-detail__text-title">Steps</h2>
+                  <span class="m-count-badge s-workflow-detail__count"><span class="m-count-badge__count">5</span></span>
+                </div>
+                <div class="s-workflow-detail__actions">
+                  <button type="button" class="m-button s-workflow-detail__add-step" data-variant="secondary" data-size="s"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__leading-icon" aria-hidden="true" focusable="false"><path d="M10 4.1665V15.8332" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M4.16669 10H15.8334" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-button__spinner" aria-hidden="true" focusable="false"><path d="M17.5 10C17.5 11.4834 17.0601 12.9334 16.236 14.1668C15.4119 15.4001 14.2406 16.3614 12.8701 16.9291C11.4997 17.4968 9.99168 17.6453 8.53682 17.3559C7.08196 17.0665 5.74559 16.3522 4.6967 15.3033C3.64781 14.2544 2.9335 12.918 2.64411 11.4632C2.35472 10.0083 2.50325 8.50032 3.0709 7.12987C3.63856 5.75943 4.59985 4.58809 5.83322 3.76398C7.06659 2.93987 8.51664 2.5 10 2.5V3.7C8.75398 3.7 7.53594 4.06949 6.49991 4.76174C5.46388 5.45399 4.65639 6.43792 4.17956 7.58909C3.70273 8.74027 3.57797 10.007 3.82105 11.2291C4.06414 12.4511 4.66416 13.5737 5.54523 14.4548C6.4263 15.3358 7.54885 15.9359 8.77093 16.1789C9.99301 16.422 11.2597 16.2973 12.4109 15.8204C13.5621 15.3436 14.546 14.5361 15.2383 13.5001C15.9305 12.4641 16.3 11.246 16.3 10H17.5Z" fill="currentColor"></path></svg><span class="m-button__label">Add step</span></button>
+                </div>
+              </div>
+              <div class="s-workflow-detail__gap">
+              </div>
+              <div class="s-workflow-detail__step">
+                <div class="s-workflow-detail__number">
+                  <p class="s-workflow-detail__text-n">01</p>
+                </div>
+                <div class="s-workflow-detail__app">
+                  <p class="s-workflow-detail__text-letter">S</p>
+                </div>
+                <div class="s-workflow-detail__text">
+                  <p class="s-workflow-detail__text-name">Fetch invoices</p>
+                  <p class="s-workflow-detail__text-detail">Stripe · GET /v1/invoices since the last run</p>
+                </div>
+                <p class="s-workflow-detail__text-p50">3.2 s</p>
+              </div>
+              <div class="s-workflow-detail__connector">
+                <div class="s-workflow-detail__line">
+                </div>
+              </div>
+              <div class="s-workflow-detail__step-2">
+                <div class="s-workflow-detail__number-2">
+                  <p class="s-workflow-detail__text-n-2">02</p>
+                </div>
+                <div class="s-workflow-detail__app-2">
+                  <p class="s-workflow-detail__text-letter-2">S</p>
+                </div>
+                <div class="s-workflow-detail__text-2">
+                  <p class="s-workflow-detail__text-name-2">Match payouts</p>
+                  <p class="s-workflow-detail__text-detail-2">Stripe · match invoices to payouts by amount and date</p>
+                </div>
+                <p class="s-workflow-detail__text-p50-2">1.8 s</p>
+              </div>
+              <div class="s-workflow-detail__connector-2">
+                <div class="s-workflow-detail__line-2">
+                </div>
+              </div>
+              <div class="s-workflow-detail__step-3">
+                <div class="s-workflow-detail__number-3">
+                  <p class="s-workflow-detail__text-n-3">03</p>
+                </div>
+                <div class="s-workflow-detail__app-3">
+                  <p class="s-workflow-detail__text-letter-3">S</p>
+                </div>
+                <div class="s-workflow-detail__text-3">
+                  <p class="s-workflow-detail__text-name-3">Pull refunds</p>
+                  <p class="s-workflow-detail__text-detail-3">Stripe · GET /v1/refunds · 3 tries, then fail</p>
+                </div>
+                <span class="m-status-chip s-workflow-detail__status" data-status="slow"><span class="m-status-chip__text" aria-hidden="true"></span><span class="m-status-chip__label">Failing</span></span>
+                <p class="s-workflow-detail__text-p50-3">36.0 s</p>
+              </div>
+              <div class="s-workflow-detail__connector-3">
+                <div class="s-workflow-detail__line-3">
+                </div>
+              </div>
+              <div class="s-workflow-detail__step-4">
+                <div class="s-workflow-detail__number-4">
+                  <p class="s-workflow-detail__text-n-4">04</p>
+                </div>
+                <div class="s-workflow-detail__app-4">
+                  <p class="s-workflow-detail__text-letter-4">N</p>
+                </div>
+                <div class="s-workflow-detail__text-4">
+                  <p class="s-workflow-detail__text-name-4">Post to ledger</p>
+                  <p class="s-workflow-detail__text-detail-4">NetSuite · journal entries for matched invoices</p>
+                </div>
+                <p class="s-workflow-detail__text-p50-4">4.4 s</p>
+              </div>
+              <div class="s-workflow-detail__connector-4">
+                <div class="s-workflow-detail__line-4">
+                </div>
+              </div>
+              <div class="s-workflow-detail__step-5">
+                <div class="s-workflow-detail__number-5">
+                  <p class="s-workflow-detail__text-n-5">05</p>
+                </div>
+                <div class="s-workflow-detail__app-5">
+                  <p class="s-workflow-detail__text-letter-5">Sl</p>
+                </div>
+                <div class="s-workflow-detail__text-5">
+                  <p class="s-workflow-detail__text-name-5">Notify #finance-ops</p>
+                  <p class="s-workflow-detail__text-detail-5">Slack · summary with open items</p>
+                </div>
+                <p class="s-workflow-detail__text-p50-5">0.6 s</p>
+              </div>
+            </div>
+            <div class="s-workflow-detail__section-2">
+              <div class="s-workflow-detail__card-header-2">
+                <div class="s-workflow-detail__heading-2">
+                  <h2 class="s-workflow-detail__text-title-2">Recent runs</h2>
+                </div>
+                <div class="s-workflow-detail__actions-2">
+                  <a class="m-link-button s-workflow-detail__link-button" data-variant="outline" href="#"><span class="m-link-button__label">Run history</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-link-button__icon" aria-hidden="true" focusable="false"><path d="M4.16669 10H15.8334" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10.8333 5L15.8333 10L10.8333 15" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg><span class="m-link-button__icon-well"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon m-link-button__icon-well-icon" aria-hidden="true" focusable="false"><path d="M4.16669 10H15.8334" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M10.8333 5L15.8333 10L10.8333 15" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></span></a>
+                </div>
+              </div>
+              <div class="s-workflow-detail__list">
+                <div class="s-workflow-detail__decision">
+                  <div class="s-workflow-detail__badge">
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon s-workflow-detail__status-icon" aria-hidden="true" focusable="false"><path d="M15 5L5 15" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M5 5L15 15" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg>
+                  </div>
+                  <div class="s-workflow-detail__text-6">
+                    <p class="s-workflow-detail__text-title-3">R-8841 failed at Pull refunds</p>
+                    <p class="s-workflow-detail__text-meta">Schedule · 41.2 s</p>
+                  </div>
+                  <p class="s-workflow-detail__text-time">09:40</p>
+                </div>
+                <div class="s-workflow-detail__decision-2">
+                  <div class="s-workflow-detail__badge-2">
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon s-workflow-detail__status-icon-2" aria-hidden="true" focusable="false"><path d="M17.5 10C17.5 11.4834 17.0601 12.9334 16.236 14.1668C15.4119 15.4001 14.2406 16.3614 12.8701 16.9291C11.4997 17.4968 9.99168 17.6453 8.53682 17.3559C7.08196 17.0665 5.74559 16.3522 4.6967 15.3033C3.64781 14.2544 2.9335 12.918 2.64411 11.4632C2.35472 10.0083 2.50325 8.50032 3.0709 7.12987C3.63856 5.75943 4.59985 4.58809 5.83322 3.76398C7.06659 2.93987 8.51664 2.5 10 2.5V3.7C8.75398 3.7 7.53594 4.06949 6.49991 4.76174C5.46388 5.45399 4.65639 6.43792 4.17956 7.58909C3.70273 8.74027 3.57797 10.007 3.82105 11.2291C4.06414 12.4511 4.66416 13.5737 5.54523 14.4548C6.4263 15.3358 7.54885 15.9359 8.77093 16.1789C9.99301 16.422 11.2597 16.2973 12.4109 15.8204C13.5621 15.3436 14.546 14.5361 15.2383 13.5001C15.9305 12.4641 16.3 11.246 16.3 10H17.5Z" fill="currentColor"></path></svg>
+                  </div>
+                  <div class="s-workflow-detail__text-7">
+                    <p class="s-workflow-detail__text-title-4">R-8837 queued for retry</p>
+                    <p class="s-workflow-detail__text-meta-2">Retry · behind 40 runs</p>
+                  </div>
+                  <p class="s-workflow-detail__text-time-2">10:40</p>
+                </div>
+                <div class="s-workflow-detail__decision-3">
+                  <div class="s-workflow-detail__badge-3">
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon s-workflow-detail__status-icon-3" aria-hidden="true" focusable="false"><path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg>
+                  </div>
+                  <div class="s-workflow-detail__text-8">
+                    <p class="s-workflow-detail__text-title-5">R-8790 finished</p>
+                    <p class="s-workflow-detail__text-meta-3">Schedule · 5.9 s</p>
+                  </div>
+                  <p class="s-workflow-detail__text-time-3">Yesterday</p>
+                </div>
+                <div class="s-workflow-detail__decision-4">
+                  <div class="s-workflow-detail__badge-4">
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon s-workflow-detail__status-icon-4" aria-hidden="true" focusable="false"><path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg>
+                  </div>
+                  <div class="s-workflow-detail__text-9">
+                    <p class="s-workflow-detail__text-title-6">R-8744 finished</p>
+                    <p class="s-workflow-detail__text-meta-4">Schedule · 6.3 s</p>
+                  </div>
+                  <p class="s-workflow-detail__text-time-4">Mon</p>
+                </div>
+                <div class="s-workflow-detail__decision-5">
+                  <div class="s-workflow-detail__badge-5">
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" class="m-icon s-workflow-detail__status-icon-5" aria-hidden="true" focusable="false"><path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg>
+                  </div>
+                  <div class="s-workflow-detail__text-10">
+                    <p class="s-workflow-detail__text-title-7">R-8701 finished</p>
+                    <p class="s-workflow-detail__text-meta-5">Schedule · 6.1 s</p>
+                  </div>
+                  <p class="s-workflow-detail__text-time-5">Sun</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s-workflow-detail__side">
+            <div class="s-workflow-detail__section-3">
+              <div class="s-workflow-detail__card-header-3">
+                <div class="s-workflow-detail__heading-3">
+                  <h2 class="s-workflow-detail__text-title-8">Last 24 runs</h2>
+                </div>
+              </div>
+              <span class="m-run-bars s-workflow-detail__run-bars" role="img" aria-label="Last 24 runs: 15 done, 1 failed, 8 queued"><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="failed"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="done"></span><span class="m-run-bars__bar" data-run="queued"></span><span class="m-run-bars__bar" data-run="queued"></span><span class="m-run-bars__bar" data-run="queued"></span><span class="m-run-bars__bar" data-run="queued"></span><span class="m-run-bars__bar" data-run="queued"></span><span class="m-run-bars__bar" data-run="queued"></span><span class="m-run-bars__bar" data-run="queued"></span><span class="m-run-bars__bar" data-run="queued"></span></span>
+              <div class="s-workflow-detail__facts">
+                <div class="s-workflow-detail__row">
+                  <p class="s-workflow-detail__text-key">Success rate</p>
+                  <p class="s-workflow-detail__text-value">92%</p>
+                </div>
+                <div class="s-workflow-detail__row-2">
+                  <p class="s-workflow-detail__text-key-2">Median run</p>
+                  <p class="s-workflow-detail__text-value-2">6.1 s</p>
+                </div>
+                <div class="s-workflow-detail__row-3">
+                  <p class="s-workflow-detail__text-key-3">Failed</p>
+                  <p class="s-workflow-detail__text-value-3">2 today</p>
+                </div>
+              </div>
+            </div>
+            <div class="s-workflow-detail__section-4">
+              <div class="s-workflow-detail__card-header-4">
+                <div class="s-workflow-detail__heading-4">
+                  <h2 class="s-workflow-detail__text-title-9">Trigger</h2>
+                </div>
+              </div>
+              <div class="s-workflow-detail__facts-2">
+                <div class="s-workflow-detail__row-4">
+                  <p class="s-workflow-detail__text-key-4">Schedule</p>
+                  <p class="s-workflow-detail__text-value-4">Weekdays at 09:40</p>
+                </div>
+                <div class="s-workflow-detail__row-5">
+                  <p class="s-workflow-detail__text-key-5">Time zone</p>
+                  <p class="s-workflow-detail__text-value-5">UTC+01:00</p>
+                </div>
+                <div class="s-workflow-detail__row-6">
+                  <p class="s-workflow-detail__text-key-6">Retries</p>
+                  <p class="s-workflow-detail__text-value-6">3, five minutes apart</p>
+                </div>
+                <div class="s-workflow-detail__row-7">
+                  <p class="s-workflow-detail__text-key-7">Approvals</p>
+                  <p class="s-workflow-detail__text-value-7">Refunds over $500</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<div id="m-preview-toolbar" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:var(--m-surface-raised);border:1px solid var(--m-border-strong);box-shadow:0 8px 24px rgba(0,0,0,0.2);padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;font-family:var(--m-font-sans);font-size:12px;">
+  <span style="color:var(--m-ink-3);font-size:11px;font-weight:600;">THEME:</span>
+  <button type="button" onclick="setMTheme('frost')" style="cursor:pointer;border:none;background:none;font:inherit;font-weight:600;padding:2px 8px;border-radius:999px;" id="btn-frost">Frost</button>
+  <button type="button" onclick="setMTheme('graphite')" style="cursor:pointer;border:none;background:none;font:inherit;font-weight:600;padding:2px 8px;border-radius:999px;" id="btn-graphite">Graphite</button>
+  <span style="color:var(--m-ink-3);font-size:11px;font-weight:600;margin-left:4px;">ACCENT:</span>
+  <button type="button" onclick="setMAccent('lime')" style="cursor:pointer;width:14px;height:14px;border-radius:50%;background:#D4F54A;border:1px solid rgba(0,0,0,0.2);" title="Lime"></button>
+  <button type="button" onclick="setMAccent('mint')" style="cursor:pointer;width:14px;height:14px;border-radius:50%;background:#9BE8C8;border:1px solid rgba(0,0,0,0.2);" title="Mint"></button>
+  <button type="button" onclick="setMAccent('amber')" style="cursor:pointer;width:14px;height:14px;border-radius:50%;background:#FFC46B;border:1px solid rgba(0,0,0,0.2);" title="Amber"></button>
+  <button type="button" onclick="setMAccent('periwinkle')" style="cursor:pointer;width:14px;height:14px;border-radius:50%;background:#B9C6FF;border:1px solid rgba(0,0,0,0.2);" title="Periwinkle"></button>
+</div>
+<script>
+  function setMTheme(t) {
+    const root = document.querySelector(".m-root") || document.body;
+    root.setAttribute("data-theme", t);
+  }
+  function setMAccent(a) {
+    const root = document.querySelector(".m-root") || document.body;
+    root.setAttribute("data-accent", a);
+  }
+</script>
+</body>
+
+</html>
