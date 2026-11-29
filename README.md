@@ -2,6 +2,22 @@
 
 A modular design system skill repository engineered to hold multiple modern, high-density design systems for enterprise applications, ERPs, workflow automation platforms, and mission-critical ops consoles.
 
+> 📖 **Read the Master Guide:** [SKILLS.md](file:///home/gowdaman/Projects/personal/portfolio/Modern%20ERP%20Design%20Skill/SKILLS.md) for the complete design catalog, selection matrix, prompt recipes, and architectural specification.
+
+---
+
+## ⚡ Quick Install
+
+Install any skill directly into your project:
+
+```bash
+# Install Mullion into your current project (.agents/skills/mullion)
+./install.sh -s mullion -p .
+
+# Or install directly via curl from GitHub:
+curl -fsSL https://raw.githubusercontent.com/gowdaman-dev/ERP-Modern-Design-Skills/main/install.sh | bash -s -- -s mullion -p .
+```
+
 ---
 
 ## Registered Design Skills

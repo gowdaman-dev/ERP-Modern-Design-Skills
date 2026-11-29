@@ -1,0 +1,30 @@
+{
+  "name": "erp-modern-design-skills",
+  "version": "1.0.0",
+  "description": "Multi-design-system skills for modern ERPs, ops consoles, and enterprise applications",
+  "main": "index.js",
+  "bin": {
+    "erp-modern-design-skills": "./bin/cli.js",
+    "install-mullion": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "python3 test/verify-mullion.py",
+    "install-skill": "./install.sh"
+  },
+  "keywords": [
+    "agent-skills",
+    "mullion",
+    "modern-erp",
+    "design-system",
+    "ops-console",
+    "tactile-ui",
+    "antigravity",
+    "gemini"
+  ],
+  "author": "gowdaman-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gowdaman-dev/ERP-Modern-Design-Skills.git"
+  }
+}
